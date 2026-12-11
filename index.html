@@ -127,6 +127,9 @@
   .chip { display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px; border-radius: 999px; background: var(--yellow-dim); font-size: 0.83rem; font-weight: 700; }
   .chip svg { width: 14px; height: 14px; stroke: var(--ink); fill: none; stroke-width: 2.4; }
 
+  .porch-btn { display: inline-flex; margin-top: 20px; padding: 14px 24px; border-radius: 999px; background: var(--ink); color: var(--paper); font-family: var(--font-display); font-weight: 800; font-size: 1rem; text-decoration: none; box-shadow: 0 6px 0 rgba(43,36,64,0.16); transition: transform 0.15s; }
+  .porch-btn:hover, .porch-btn:focus-visible { transform: translateY(-3px); }
+
   /* FOOTER */
   .footer { background: var(--ink); color: var(--paper); padding: 44px 56px 40px; position: relative; }
   .footer-star { position: absolute; opacity: 0.5; }
@@ -171,7 +174,7 @@
 
   <nav class="nav">
     <span class="word">Mrs K's Learning Zone</span>
-    <a class="signpost" href="#grownups">For Grown-Ups &rarr;</a>
+    <a class="signpost" href="grown-ups/">For Grown-Ups &rarr;</a>
   </nav>
 
   <div class="hero-copy">
@@ -499,12 +502,13 @@
     <div class="porch-icon"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
     <div class="porch-text">
       <h2>Grown-Ups' Porch</h2>
-      <p>Every game here follows the Australian Curriculum and Science of Learning principles &mdash; explicit teaching wrapped in play your child will actually want to open.</p>
+      <p>Our reading games follow the Science of Reading and the Science of Learning &mdash; short, focused practice of exactly what children learn in class. Watch the 2-minute video and see how each game helps.</p>
       <div class="chip-row">
         <span class="chip"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Curriculum-aligned</span>
-        <span class="chip"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Evidence-based</span>
+        <span class="chip"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Science of Reading</span>
         <span class="chip"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Self-paced</span>
       </div>
+      <a class="porch-btn" href="grown-ups/">How our games teach reading &rarr;</a>
     </div>
   </div>
   <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" style="margin-top:44px;"><path d="M0,25 C 260,60 540,0 800,25 C 1060,50 1260,5 1440,25 L1440,70 L0,70 Z" fill="var(--ink)"/></svg>
@@ -519,7 +523,7 @@
       <li><a href="#grammar">Grammar</a></li>
       <li><a href="#maths">Maths</a></li>
       <li><a href="#videos">Videos</a></li>
-      <li><a href="#grownups">Grown-Ups</a></li>
+      <li><a href="grown-ups/">Grown-Ups</a></li>
     </ul>
     <p class="footer-line">Made with care by Mrs K &middot; Have a wonderful day!</p>
   </div>

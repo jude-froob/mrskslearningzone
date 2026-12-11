@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Grown-Ups · How our games teach reading · Mrs K's Learning Zone</title>
+<meta name="description" content="How Mrs K's Prep and Year 1 reading games follow the Science of Reading and the Science of Learning. A guide for parents and educators.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  :root {
+    --sky: #CDEFF6; --ink: #2B2440; --paper: #FFFEFB;
+    --coral: #FF8A73; --coral-dim: #FFDCD3;
+    --lilac: #B99BF0; --lilac-dim: #EBE1FC;
+    --blue: #4FC3E8; --blue-dim: #DCF3FA;
+    --green: #59C08C; --green-dim: #DFF3E8;
+    --yellow: #FFD166; --yellow-dim: #FFF3D6;
+    --font-display: 'Baloo 2', system-ui, sans-serif;
+    --font-body: 'Nunito', system-ui, sans-serif;
+    --muted: rgba(43,36,64,0.72);
+  }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: var(--font-body); color: var(--ink); background: var(--ink); line-height: 1.6; }
+  a { color: var(--ink); }
+  h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; }
+  .wave { display: block; width: 100%; }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+
+  /* HERO */
+  .hero { background: var(--sky); position: relative; overflow: hidden; }
+  .sun { position: absolute; top: -70px; right: 90px; width: 180px; height: 180px; border-radius: 50%; background: var(--yellow); }
+  .cloud { position: absolute; background: #fff; border-radius: 999px; opacity: 0.85; }
+  .nav { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 30px 56px 0; }
+  .word { font-family: var(--font-display); font-weight: 800; font-size: 1.6rem; color: var(--ink); text-decoration: none; }
+  .signpost { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 14px; background: var(--paper); font-family: var(--font-display); font-weight: 700; font-size: 0.92rem; color: var(--ink); box-shadow: 0 6px 0 rgba(43,36,64,0.14); text-decoration: none; white-space: nowrap; transition: background 0.2s; }
+  .signpost:hover, .signpost:focus-visible { background: var(--yellow); }
+  .hero-copy { position: relative; text-align: center; padding: 40px 40px 10px; }
+  .eyebrow { display: inline-block; font-family: var(--font-display); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; background: var(--paper); padding: 5px 14px; border-radius: 999px; margin-bottom: 14px; }
+  .hero-copy h1 { font-weight: 800; font-size: clamp(2rem, 5vw, 3.1rem); margin: 0 0 12px; }
+  .hero-copy p { font-size: clamp(1rem, 2vw, 1.15rem); font-weight: 600; color: var(--muted); margin: 0 auto; max-width: 680px; }
+  .video-card { position: relative; max-width: 860px; margin: 32px auto 0; background: var(--paper); border-radius: 26px; padding: 12px; box-shadow: 0 10px 0 rgba(43,36,64,0.14); }
+  .video-card video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; background: #FFF8EC; }
+  .video-cap { text-align: center; font-size: 0.88rem; font-weight: 700; color: var(--muted); padding: 10px 0 2px; margin: 0; }
+  .btn-row { position: relative; display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; padding: 30px 24px 70px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 999px; font-family: var(--font-display); font-weight: 800; font-size: 1.02rem; text-decoration: none; color: var(--ink); box-shadow: 0 6px 0 rgba(43,36,64,0.16); transition: transform 0.15s; }
+  .btn:hover, .btn:focus-visible { transform: translateY(-3px); }
+  .btn.dark { background: var(--ink); color: var(--paper); }
+  .btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2.2; }
+
+  /* ZONES */
+  .zone { position: relative; padding: 8px 56px 0; }
+  .zone-inner { padding: 40px 0 56px; }
+  .zone-head { display: flex; align-items: center; gap: 18px; margin-bottom: 26px; }
+  .zone-icon { width: 66px; height: 66px; border-radius: 50%; background: var(--paper); display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 6px 0 rgba(43,36,64,0.12); font-size: 1.9rem; }
+  .zone-title { font-weight: 800; font-size: 2rem; margin: 0; }
+  .zone-tag { font-size: 1rem; font-weight: 700; color: rgba(43,36,64,0.62); margin: 2px 0 0; }
+  .lead { font-size: 1.08rem; font-weight: 600; max-width: 780px; margin: 0 0 24px; }
+  .panel { background: var(--paper); border-radius: 24px; padding: 28px 30px; box-shadow: 0 7px 0 rgba(43,36,64,0.12); }
+  .panel + .panel { margin-top: 22px; }
+  .panel h3 { font-weight: 800; font-size: 1.3rem; margin: 0 0 8px; }
+  .panel p { margin: 0 0 12px; font-weight: 600; color: var(--muted); }
+  .panel p:last-child { margin-bottom: 0; }
+  .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .tile { background: var(--paper); border-radius: 22px; padding: 24px; box-shadow: 0 7px 0 rgba(43,36,64,0.12); }
+  .tile .emoji { width: 58px; height: 58px; border-radius: 18px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin-bottom: 12px; }
+  .tile h3 { font-weight: 800; font-size: 1.18rem; margin: 0 0 6px; }
+  .tile p { margin: 0; font-size: 0.95rem; font-weight: 600; color: var(--muted); }
+  .tile .how { margin-top: 12px; padding-top: 12px; border-top: 2px dashed rgba(43,36,64,0.14); color: var(--ink); }
+  .tile .how b { font-family: var(--font-display); }
+  .tile .num { font-family: var(--font-display); font-weight: 800; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: rgba(43,36,64,0.55); }
+
+  /* Simple view equation */
+  .equation { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 14px; margin: 6px 0 18px; }
+  .eq-box { background: var(--lilac-dim); border-radius: 18px; padding: 14px 20px; text-align: center; font-family: var(--font-display); font-weight: 800; font-size: 1.1rem; line-height: 1.2; min-width: 160px; }
+  .eq-box small { display: block; font-family: var(--font-body); font-weight: 700; font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+  .eq-box.us { background: var(--lilac); }
+  .eq-op { font-family: var(--font-display); font-weight: 800; font-size: 2rem; }
+  .avoid { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .avoid li { display: inline-flex; align-items: center; gap: 8px; background: var(--coral-dim); border-radius: 999px; padding: 8px 16px; font-weight: 700; font-size: 0.92rem; }
+
+  /* Heart word visual */
+  .heart-demo { display: flex; justify-content: center; align-items: flex-end; gap: 10px; margin: 56px 0 24px; }
+  .hbox { position: relative; min-width: 76px; height: 86px; padding: 0 14px; border: 3px solid var(--ink); border-radius: 16px; background: var(--paper); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 800; font-size: 2.6rem; }
+  .hbox.tricky { min-width: 120px; background: var(--coral-dim); }
+  .hbox .heart { position: absolute; top: -42px; left: 50%; transform: translateX(-50%); font-size: 2rem; line-height: 1; }
+  .demo-note { text-align: center; font-weight: 700; color: var(--muted); margin: 0 0 6px; }
+
+  /* Games tables */
+  details.games { background: var(--paper); border-radius: 22px; box-shadow: 0 7px 0 rgba(43,36,64,0.12); overflow: hidden; }
+  details.games + details.games { margin-top: 18px; }
+  details.games summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 14px; padding: 20px 26px; font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; }
+  details.games summary::-webkit-details-marker { display: none; }
+  details.games summary .tag { font-family: var(--font-body); font-size: 0.85rem; font-weight: 700; color: var(--muted); }
+  details.games summary .chev { margin-left: auto; transition: transform 0.2s; font-size: 1.1rem; }
+  details.games[open] summary .chev { transform: rotate(180deg); }
+  .table-wrap { overflow-x: auto; padding: 0 26px 24px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  th { text-align: left; font-family: var(--font-display); font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; color: rgba(43,36,64,0.6); padding: 8px 12px; border-bottom: 2px solid rgba(43,36,64,0.12); }
+  td { padding: 12px; vertical-align: top; border-bottom: 1px solid rgba(43,36,64,0.08); font-weight: 600; }
+  td:first-child { font-family: var(--font-display); font-weight: 700; white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+
+  /* Tips */
+  .tips { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .tips li { display: flex; gap: 12px; font-weight: 600; }
+  .tips li::before { content: ''; flex-shrink: 0; width: 22px; height: 22px; margin-top: 2px; border-radius: 50%; background: var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232B2440' stroke-width='3'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center / 14px no-repeat; }
+
+  .refs { font-size: 0.9rem; }
+  .refs summary { cursor: pointer; font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; }
+  .refs ul { margin: 14px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-weight: 600; color: var(--muted); }
+
+  .footer { background: var(--ink); color: var(--paper); padding: 44px 56px 40px; text-align: center; }
+  .footer a { color: var(--paper); font-family: var(--font-display); font-weight: 700; }
+  .footer p { margin: 12px 0 0; font-size: 0.85rem; color: rgba(255,254,251,0.55); }
+
+  @media (max-width: 720px) {
+    .nav { padding: 22px 20px 0; }
+    .word { font-size: 1.1rem; }
+    .signpost { padding: 9px 14px; font-size: 0.75rem; }
+    .hero-copy { padding: 30px 20px 4px; }
+    .video-card { margin: 24px 16px 0; padding: 8px; border-radius: 20px; }
+    .btn-row { padding: 24px 16px 50px; }
+    .zone { padding: 6px 20px 0; }
+    .zone-inner { padding: 28px 0 40px; }
+    .zone-icon { width: 52px; height: 52px; font-size: 1.5rem; }
+    .zone-title { font-size: 1.5rem; }
+    .panel { padding: 22px 20px; }
+    .hbox { min-width: 58px; height: 70px; font-size: 2rem; }
+    .hbox.tricky { min-width: 92px; }
+    .equation { flex-direction: column; gap: 6px; }
+    .eq-box { width: 100%; }
+    .eq-op { line-height: 1; }
+    details.games summary { padding: 18px 20px; font-size: 1.05rem; }
+    .table-wrap { padding: 0 14px 18px; }
+    td:first-child { white-space: normal; }
+    .footer { padding: 36px 20px 32px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="sun"></div>
+  <div class="cloud" style="top:120px; left:8%; width:120px; height:36px;"></div>
+  <div class="cloud" style="top:150px; left:13%; width:70px; height:24px;"></div>
+  <div class="cloud" style="top:80px; right:22%; width:90px; height:28px;"></div>
+
+  <nav class="nav">
+    <a class="word" href="../index.html">Mrs K's Learning Zone</a>
+    <a class="signpost" href="../index.html#word-games">&larr; Back to the games</a>
+  </nav>
+
+  <div class="hero-copy">
+    <span class="eyebrow">For parents &amp; teachers</span>
+    <h1>How our games teach reading and spelling</h1>
+    <p>Short, focused practice of exactly what children learn in class &mdash; built on the Science of Reading and the Science of Learning.</p>
+  </div>
+
+  <div class="video-card">
+    <video controls preload="metadata" playsinline poster="video-poster.jpg">
+      <source src="how-our-games-teach-reading.mp4" type="video/mp4">
+      Your browser can't play this video. <a href="how-our-games-teach-reading.mp4">Download it here</a>.
+    </video>
+    <p class="video-cap">Watch: the games explained in under 2 minutes</p>
+  </div>
+
+  <div class="btn-row">
+    <a class="btn dark" href="how-our-games-teach-reading.pdf" download><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the full guide (PDF)</a>
+    <a class="btn" href="../index.html#prep" style="background:var(--yellow);">🐣 Prep games</a>
+    <a class="btn" href="../index.html#year1" style="background:var(--blue);">⭐ Year 1 games</a>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0,30 C 240,80 480,-10 720,20 C 960,50 1200,0 1440,30 L1440,70 L0,70 Z" fill="var(--coral)"/></svg>
+</header>
+
+<!-- AT A GLANCE -->
+<section class="zone" style="background:var(--coral);">
+  <div class="wrap zone-inner">
+    <div class="zone-head">
+      <div class="zone-icon">✨</div>
+      <div>
+        <h2 class="zone-title">Why these games work</h2>
+        <p class="zone-tag">The short version</p>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="tile">
+        <div class="emoji" style="background:var(--lilac-dim);">🔬</div>
+        <h3>Built on the Science of Reading</h3>
+        <p>Children link every sound to its letters &mdash; no guessing from pictures, no memorising word shapes.</p>
+      </div>
+      <div class="tile">
+        <div class="emoji" style="background:var(--blue-dim);">🪜</div>
+        <h3>Same order as class</h3>
+        <p>Sounds and tricky words come in a planned order. Children only meet words made of sounds they've been taught.</p>
+      </div>
+      <div class="tile">
+        <div class="emoji" style="background:var(--green-dim);">🧠</div>
+        <h3>Built for memory</h3>
+        <p>Short rounds, recall from memory, review that keeps coming back, and instant feedback &mdash; so learning sticks.</p>
+      </div>
+      <div class="tile">
+        <div class="emoji" style="background:var(--yellow-dim);">🔒</div>
+        <h3>Simple and safe</h3>
+        <p>Works in any browser on a laptop, tablet or whiteboard. No login, no ads, and no student data collected.</p>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:22px;">
+      <h3>The games support teaching &mdash; they don't replace it</h3>
+      <p>A teacher first teaches each sound or tricky word explicitly. The games then give the extra practice that turns new learning into automatic, lasting knowledge.</p>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0,20 C 260,60 520,0 780,25 C 1040,50 1260,5 1440,25 L1440,70 L0,70 Z" fill="var(--lilac)"/></svg>
+</section>
+
+<!-- SCIENCE OF READING -->
+<section class="zone" id="science-of-reading" style="background:var(--lilac);">
+  <div class="wrap zone-inner">
+    <div class="zone-head">
+      <div class="zone-icon">📚</div>
+      <div>
+        <h2 class="zone-title">The Science of Reading</h2>
+        <p class="zone-tag">How children learn to read</p>
+      </div>
+    </div>
+    <p class="lead">Reading isn't natural like talking. Children have to be taught how the letters on the page link to the sounds in spoken words.</p>
+
+    <div class="panel">
+      <h3>Two parts, multiplied together</h3>
+      <p>Researchers describe reading as two parts multiplied together (the Simple View of Reading, Gough &amp; Tunmer, 1986). If either part is zero, understanding is zero.</p>
+      <div class="equation">
+        <div class="eq-box us">Word reading<small>what the words say &mdash; these games</small></div>
+        <span class="eq-op">&times;</span>
+        <div class="eq-box">Language comprehension<small>class teaching, read-alouds &amp; talk</small></div>
+        <span class="eq-op">=</span>
+        <div class="eq-box">Reading comprehension</div>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:22px;">
+      <div class="tile">
+        <span class="num">Idea 1</span>
+        <h3>Phonemic awareness</h3>
+        <p>Children need to hear and play with the separate sounds in spoken words. The Prep listening games (Rhyme Time, Clap the Beats, Same First Sound) practise this with no letters at all.</p>
+      </div>
+      <div class="tile">
+        <span class="num">Idea 2</span>
+        <h3>Systematic phonics</h3>
+        <p>Letter&ndash;sound links are taught in a planned order, simple to complex, and used straight away to read (blend) and spell (segment) words.</p>
+      </div>
+      <div class="tile">
+        <span class="num">Idea 3</span>
+        <h3>Orthographic mapping</h3>
+        <p>A word becomes an instant "sight word" once a child has linked each of its sounds to its letters (Ehri, 2014). So the games always connect sounds to letters.</p>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:22px;">
+      <h3>What the games avoid</h3>
+      <p>Pictures give meaning or show which word to spell &mdash; never a clue for reading the word.</p>
+      <ul class="avoid">
+        <li>🚫 Guessing from pictures</li>
+        <li>🚫 Guessing from the first letter</li>
+        <li>🚫 Word shapes</li>
+        <li>🚫 Whole-word lists to memorise by sight</li>
+      </ul>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0,25 C 240,-5 500,60 760,30 C 1020,0 1240,55 1440,20 L1440,70 L0,70 Z" fill="var(--blue)"/></svg>
+</section>
+
+<!-- PHONICS -->
+<section class="zone" id="phonics" style="background:var(--blue);">
+  <div class="wrap zone-inner">
+    <div class="zone-head">
+      <div class="zone-icon">🔤</div>
+      <div>
+        <h2 class="zone-title">Explicit, systematic phonics</h2>
+        <p class="zone-tag">I do, we do, you do &mdash; the games are the "you do"</p>
+      </div>
+    </div>
+    <p class="lead">Explicit means the teacher shows and tells children each letter&ndash;sound link directly. Systematic means the links come in a planned order. The games follow that order and give children the independent practice.</p>
+    <div class="grid">
+      <div class="tile">
+        <div class="emoji" style="background:var(--blue-dim);">🪜</div>
+        <h3>Sounds in a planned order</h3>
+        <p>Each game starts with a picker of sound groups like "ck", "sh wh" or "ai ay". Words with sounds not yet taught are left out.</p>
+      </div>
+      <div class="tile">
+        <div class="emoji" style="background:var(--blue-dim);">👂</div>
+        <h3>Pure sounds</h3>
+        <p>Sounds are short and clean ("mmm", not "muh") so blending works. Teachers can record their own voice for the clearest model.</p>
+      </div>
+      <div class="tile">
+        <div class="emoji" style="background:var(--blue-dim);">📦</div>
+        <h3>One sound, one box</h3>
+        <p>In Word Builder each box holds one sound, even when it's spelled with two or more letters. "Ship" has three sounds: sh &middot; i &middot; p.</p>
+      </div>
+      <div class="tile">
+        <div class="emoji" style="background:var(--blue-dim);">🔀</div>
+        <h3>Choosing between spellings</h3>
+        <p>Building "rain"? The tiles include ai, ay and a, so children have to think about which spelling fits.</p>
+      </div>
+      <div class="tile">
+        <div class="emoji" style="background:var(--blue-dim);">⇄</div>
+        <h3>Reading and spelling together</h3>
+        <p>Every sound group is practised both ways. Linking reading and spelling strengthens both (Ehri, 2014).</p>
+      </div>
+      <div class="tile">
+        <div class="emoji" style="background:var(--blue-dim);">👽</div>
+        <h3>Made-up words</h3>
+        <p>Real or Alien uses nonsense words like "zib" that can't have been memorised &mdash; the same skill the Year 1 Phonics Check measures.</p>
+      </div>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0,30 C 300,0 560,60 820,30 C 1080,0 1280,50 1440,25 L1440,70 L0,70 Z" fill="var(--yellow)"/></svg>
+</section>
+
+<!-- HEART WORDS -->
+<section class="zone" id="heart-words" style="background:var(--yellow);">
+  <div class="wrap zone-inner">
+    <div class="zone-head">
+      <div class="zone-icon">❤️</div>
+      <div>
+        <h2 class="zone-title">Tricky words &amp; heart words</h2>
+        <p class="zone-tag">Learn just the tricky part by heart</p>
+      </div>
+    </div>
+    <div class="panel">
+      <p class="demo-note">In "said", the s and d are regular. Only "ai" saying /e/ is tricky.</p>
+      <div class="heart-demo" aria-label="The word said in sound boxes, with a heart above the ai">
+        <div class="hbox">s</div>
+        <div class="hbox tricky"><span class="heart">❤️</span>ai</div>
+        <div class="hbox">d</div>
+      </div>
+      <p>Most of a tricky word can be sounded out. The games use the Heart Word method (Farrell, Hunter &amp; Osenga): children sound out the regular parts as usual, and a heart marks the one part to remember. When the tricky part has two or more letters, they share one larger box under the heart.</p>
+      <p>Because children still connect every sound to its letters, even tricky words become instant sight words faster than memorising a whole-word picture. Some words are only tricky <em>for now</em> &mdash; once "like" or "this" use sounds children have learned, they're no longer tricky.</p>
+      <p>The tricky word games always say the word, then use it in a short sentence, so children hear it in real language.</p>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0,25 C 260,60 540,0 800,25 C 1060,50 1260,5 1440,25 L1440,70 L0,70 Z" fill="var(--green)"/></svg>
+</section>
+
+<!-- SCIENCE OF LEARNING -->
+<section class="zone" id="science-of-learning" style="background:var(--green);">
+  <div class="wrap zone-inner">
+    <div class="zone-head">
+      <div class="zone-icon">🧠</div>
+      <div>
+        <h2 class="zone-title">The Science of Learning</h2>
+        <p class="zone-tag">How new learning moves into long-term memory</p>
+      </div>
+    </div>
+    <p class="lead">Young children can only hold a few new things in mind at once, so learning sticks best when practice is short, focused and repeated over time.</p>
+    <div class="grid">
+      <div class="tile">
+        <div class="emoji" style="background:var(--yellow-dim);">💡</div>
+        <h3>Retrieval practice</h3>
+        <p>Pulling something out of memory makes it stronger than seeing it again.</p>
+        <p class="how"><b>In the games:</b> children hear a sound or word and recall the letters, rather than copy them.</p>
+      </div>
+      <div class="tile">
+        <div class="emoji" style="background:var(--coral-dim);">⏱️</div>
+        <h3>Spaced practice</h3>
+        <p>Short sessions spread over days beat one long session.</p>
+        <p class="how"><b>In the games:</b> rounds are only 8&ndash;10 items, and "Mix in review" brings back earlier groups.</p>
+      </div>
+      <div class="tile">
+        <div class="emoji" style="background:var(--lilac-dim);">🔀</div>
+        <h3>Interleaving</h3>
+        <p>Mixing similar items helps children tell them apart.</p>
+        <p class="how"><b>In the games:</b> about 30% of each round comes from earlier groups; easily-confused sounds are mixed.</p>
+      </div>
+      <div class="tile">
+        <div class="emoji" style="background:var(--green-dim);">🎯</div>
+        <h3>High success</h3>
+        <p>Practice works best at about 80% right (Rosenshine).</p>
+        <p class="how"><b>In the games:</b> children choose groups already taught; hints appear after two wrong tries.</p>
+      </div>
+      <div class="tile">
+        <div class="emoji" style="background:var(--blue-dim);">✅</div>
+        <h3>Immediate feedback</h3>
+        <p>Errors should be corrected straight away, before they set in.</p>
+        <p class="how"><b>In the games:</b> instant sound and colour; a missed item shows the answer and comes back four items later.</p>
+      </div>
+      <div class="tile">
+        <div class="emoji" style="background:var(--yellow-dim);">🧘</div>
+        <h3>Limited working memory</h3>
+        <p>Extra pictures, music and animation compete for attention (Mayer).</p>
+        <p class="how"><b>In the games:</b> plain screens, one task at a time, no background music.</p>
+      </div>
+      <div class="tile">
+        <div class="emoji" style="background:var(--coral-dim);">🗣️</div>
+        <h3>Clear spoken model</h3>
+        <p>Children learn sounds best from a clear human voice.</p>
+        <p class="how"><b>In the games:</b> teachers can record their own voice; otherwise the clearest computer voice is chosen.</p>
+      </div>
+      <div class="tile">
+        <div class="emoji" style="background:var(--green-dim);">⭐</div>
+        <h3>An honest picture</h3>
+        <p>Every round ends with stars for words right first try, and a list of words to practise again.</p>
+      </div>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0,20 C 260,60 520,0 780,25 C 1040,50 1260,5 1440,25 L1440,70 L0,70 Z" fill="var(--sky)"/></svg>
+</section>
+
+<!-- GAME BY GAME -->
+<section class="zone" id="games" style="background:var(--sky);">
+  <div class="wrap zone-inner">
+    <div class="zone-head">
+      <div class="zone-icon">🎮</div>
+      <div>
+        <h2 class="zone-title">Game by game</h2>
+        <p class="zone-tag">Each game practises one clear skill &mdash; tap a group to open it</p>
+      </div>
+    </div>
+
+    <details class="games">
+      <summary>👂 Prep listening games <span class="tag">no letters</span><span class="chev">▾</span></summary>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Game</th><th>What the child does</th><th>Skill it builds</th></tr></thead>
+        <tbody>
+          <tr><td>Rhyme Time</td><td>Hears a word and picks the picture that rhymes</td><td>Hearing word endings (phonological awareness)</td></tr>
+          <tr><td>Clap the Beats</td><td>Hears a word, says it and claps it, then picks 1, 2 or 3 claps</td><td>Breaking words into syllables</td></tr>
+          <tr><td>Same First Sound</td><td>Picks the picture that starts with the same sound</td><td>Hearing the first sound in a word (phonemic awareness)</td></tr>
+        </tbody>
+      </table></div>
+    </details>
+
+    <details class="games">
+      <summary>🔤 Sound games <span class="tag">Prep &amp; Year 1</span><span class="chev">▾</span></summary>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Game</th><th>What the child does</th><th>Skill it builds</th></tr></thead>
+        <tbody>
+          <tr><td>Sound Pop</td><td>Hears a sound and pops the letters that spell it, choosing between look-alikes and other spellings</td><td>Recalling which letters make a sound</td></tr>
+          <tr><td>Word Builder</td><td>Hears a word and builds it, one sound in each box</td><td>Segmenting and spelling (encoding)</td></tr>
+          <tr><td>Sound Sort</td><td>Sees a picture, hears the word, and chooses which sound or spelling it has; the word appears only after the right choice</td><td>Listening for a sound inside a word, then linking it to the spelling</td></tr>
+          <tr><td>Read It, Match It</td><td>Reads a word and finds its picture</td><td>Blending and reading for meaning (decoding)</td></tr>
+          <tr><td>Real or Alien?</td><td>Reads a word and decides if it is real or made up</td><td>True decoding of words never seen before</td></tr>
+          <tr><td>Speedy Reader</td><td>Reads and matches as many words as possible in 60 seconds</td><td>Fluency: reading known words quickly and easily</td></tr>
+        </tbody>
+      </table></div>
+    </details>
+
+    <details class="games">
+      <summary>❤️ Tricky word games <span class="tag">Prep &amp; Year 1</span><span class="chev">▾</span></summary>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Game</th><th>What the child does</th><th>Skill it builds</th></tr></thead>
+        <tbody>
+          <tr><td>Heart Word Mapper</td><td>Counts the tricky parts, finds where the heart goes, then builds the word</td><td>Knowing which part of the word to remember</td></tr>
+          <tr><td>Listen and Find</td><td>Hears the word and a sentence, then taps the word among look-alike words; more choices appear as the child succeeds</td><td>Recognising the word in print</td></tr>
+          <tr><td>Tricky Builder</td><td>Builds the word with the heart already above the tricky part</td><td>Spelling the word, regular parts and tricky part</td></tr>
+          <tr><td>Spell From Memory</td><td>Looks at the word, it is covered, then builds it from memory and checks</td><td>Retrieval: "look, cover, write, check"</td></tr>
+          <tr><td>Sentence Fill</td><td>Reads a sentence and picks the missing tricky word</td><td>Reading the word in context, for meaning</td></tr>
+          <tr><td>Big Review</td><td>A mixed round of every word up to the groups chosen</td><td>Spaced, mixed review</td></tr>
+        </tbody>
+      </table></div>
+    </details>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0,25 C 240,-5 500,60 760,30 C 1020,0 1240,55 1440,20 L1440,70 L0,70 Z" fill="var(--yellow-dim)"/></svg>
+</section>
+
+<!-- USING THE GAMES WELL -->
+<section class="zone" id="tips" style="background:var(--yellow-dim);">
+  <div class="wrap zone-inner">
+    <div class="zone-head">
+      <div class="zone-icon">🤝</div>
+      <div>
+        <h2 class="zone-title">Using the games well</h2>
+        <p class="zone-tag">Tips for home and school</p>
+      </div>
+    </div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));">
+      <div class="panel" style="margin:0;">
+        <h3>🏠 For parents at home</h3>
+        <ul class="tips">
+          <li>Little and often: one or two rounds (about 5 minutes) most days beats one long session a week.</li>
+          <li>Choose the groups your child's teacher says they've learned. If a round feels hard, pick an earlier group.</li>
+          <li>Sit with your child when you can, and ask them to say the sounds aloud as they build or read.</li>
+          <li>After a mistake, let the game show the answer, then have them say it and try again. Praise effort and careful listening, not speed.</li>
+          <li>Words on the "practise again" list are perfect for a quick look tomorrow.</li>
+          <li>Keep reading together every day &mdash; sharing books builds vocabulary and understanding.</li>
+        </ul>
+      </div>
+      <div class="panel" style="margin:0;">
+        <h3>🍎 For educators</h3>
+        <ul class="tips">
+          <li>Use after explicit teaching: independent or small-group practice, or a whole-class warm-up on the whiteboard (use the full-screen button).</li>
+          <li>Select only taught groups, and keep "Mix in review" on so earlier learning is revisited.</li>
+          <li>Use the "practise again" list to plan small-group follow-up.</li>
+          <li>For the clearest audio, record your own voice: hold the gear button for two seconds, choose "Record my voice", then "Save and share".</li>
+          <li>If the computer voice sounds unclear, choose a different voice in the same gear panel. British English voices usually say the short o most clearly.</li>
+          <li>The games work offline once opened, need no login and collect no student data.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:22px;">
+      <details class="refs">
+        <summary>📖 References</summary>
+        <ul>
+          <li>Australian Education Research Organisation (AERO). <em>Spacing and retrieval practice</em> and <em>Introduction to the science of learning</em> practice guides.</li>
+          <li>Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., &amp; Willingham, D. T. (2013). Improving students' learning with effective learning techniques. <em>Psychological Science in the Public Interest</em>, 14(1), 4&ndash;58.</li>
+          <li>Ehri, L. C. (2014). Orthographic mapping in the acquisition of sight word reading, spelling memory, and vocabulary learning. <em>Scientific Studies of Reading</em>, 18(1), 5&ndash;21.</li>
+          <li>Farrell, L., Hunter, M., &amp; Osenga, T. (2019). A new model for teaching high-frequency words. <em>The Reading Teacher</em>, 73(3).</li>
+          <li>Gough, P. B., &amp; Tunmer, W. E. (1986). Decoding, reading, and reading disability. <em>Remedial and Special Education</em>, 7(1), 6&ndash;10.</li>
+          <li>Kilpatrick, D. A. (2015). <em>Essentials of Assessing, Preventing, and Overcoming Reading Difficulties</em>. Wiley.</li>
+          <li>Mayer, R. E. (2009). <em>Multimedia Learning</em> (2nd ed.). Cambridge University Press.</li>
+          <li>National Reading Panel (2000). <em>Teaching Children to Read</em>. National Institute of Child Health and Human Development.</li>
+          <li>Rosenshine, B. (2012). Principles of instruction: Research-based strategies that all teachers should know. <em>American Educator</em>, 36(1), 12&ndash;19.</li>
+          <li>Rowe, K. (2005). <em>Teaching Reading: National Inquiry into the Teaching of Literacy</em>. Australian Government.</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="btn-row" style="padding:30px 0 10px;">
+      <a class="btn dark" href="how-our-games-teach-reading.pdf" download><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the full guide (PDF)</a>
+      <a class="btn" href="../index.html#word-games" style="background:var(--coral);">Go to the Word Games &rarr;</a>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0,25 C 260,60 540,0 800,25 C 1060,50 1260,5 1440,25 L1440,70 L0,70 Z" fill="var(--ink)"/></svg>
+</section>
+
+<footer class="footer">
+  <a href="../index.html">&larr; Back to Mrs K's Learning Zone</a>
+  <p>Made with care by Mrs K &middot; Have a wonderful day!</p>
+</footer>
+
+</body>
+</html>
