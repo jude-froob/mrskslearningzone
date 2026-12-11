@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Prep Sound Games · Mrs K’s Learning Zone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>:root{
+  --bg:#ff8a73; --panel:#fff4ef; --soft:#ffd9cf; --ink:#2a2342; --accent:#e83f6f;
+  --good:#16865a; --goodbg:#d6f5e6; --bad:#c93636; --badbg:#ffe1e1; --hl:#ffd23f;
+  --font:"Andika","Century Gothic","Avenir Next","Segoe UI",Arial,sans-serif;
+  --head:"Fredoka","Baloo 2","Century Gothic","Segoe UI",Arial,sans-serif;
+}
+body.sounds{ --bg:#3fb0a3; --panel:#effaf8; --soft:#c9ece7; --accent:#e83f6f; }
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{height:100vh;height:100dvh;display:grid;grid-template-rows:auto auto 1fr auto;background:var(--bg);color:var(--ink);
+  font-family:var(--font);font-size:clamp(16px,2.3vmin,30px);user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button:focus-visible{outline:.5vmin solid var(--hl);outline-offset:.3vmin}
+[hidden]{display:none!important}
+
+/* header */
+header.top{display:flex;align-items:center;gap:1.4vmin;padding:1.6vmin 2.2vmin 1.2vmin}
+.title{font-family:var(--head);font-weight:700;font-size:clamp(22px,4.4vmin,56px);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.1}
+.title small{display:block;font-family:var(--font);font-weight:400;font-size:.42em;opacity:.8}
+.iconbtn{flex:none;width:max(52px,7.4vmin);height:max(52px,7.4vmin);border-radius:50%;border:none;background:#fff;box-shadow:0 .5vmin 0 rgba(0,0,0,.18);
+  font-size:clamp(20px,3.4vmin,40px);display:grid;place-items:center;padding:0;position:relative}
+.iconbtn:active{transform:translateY(.4vmin);box-shadow:0 .1vmin 0 rgba(0,0,0,.18)}
+.iconbtn .ring{position:absolute;inset:-.6vmin;border-radius:50%;border:.7vmin solid var(--ink);clip-path:inset(0 100% 0 0);transition:none}
+.iconbtn.holding .ring{clip-path:inset(0 0 0 0);transition:clip-path 1.5s linear}
+.pill{border:none;border-radius:999px;background:var(--ink);color:#fff;padding:1vmin 2.6vmin;font-weight:700;min-height:max(50px,7vmin);box-shadow:0 .5vmin 0 rgba(0,0,0,.25)}
+.pill.light{background:#fff;color:var(--ink)}
+.pill:active{transform:translateY(.4vmin);box-shadow:none}
+
+main#stage{min-height:0;padding:0 2.2vmin .6vmin;display:flex;flex-direction:column;gap:1.4vmin}
+footer.bar{display:flex;justify-content:center;align-items:center;gap:1vmin;padding:.8vmin 2vmin 1.6vmin;min-height:4vmin}
+
+/* hub */
+.weekbar{display:flex;align-items:center;gap:1vmin;flex-wrap:nowrap}
+.weekbar .lbl{font-family:var(--head);font-weight:700;font-size:clamp(16px,2.6vmin,32px);margin-right:.6vmin}
+.wk{flex:1;min-width:0;height:max(50px,7vmin);border:none;border-radius:1.6vmin;background:rgba(255,255,255,.55);font-weight:700;font-size:clamp(18px,3vmin,38px)}
+.wk.on{background:var(--ink);color:#fff;box-shadow:0 .5vmin 0 rgba(0,0,0,.25)}
+.weekinfo{background:var(--panel);border-radius:2.4vmin;padding:1.2vmin 2.4vmin;display:flex;align-items:center;gap:2vmin;min-height:0}
+.weekinfo .what{font-family:var(--head);font-weight:700;font-size:clamp(15px,2.3vmin,28px);white-space:nowrap;opacity:.8}
+.weekinfo .items{display:flex;flex-wrap:wrap;gap:.6vmin 2.2vmin;font-size:clamp(22px,4.4vmin,56px);font-weight:700;line-height:1.15}
+.weekinfo .items .sm{font-size:.6em;font-weight:400;opacity:.75;align-self:center}
+.games{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:1.6vmin}
+.gcard{border:none;border-radius:2.6vmin;background:var(--panel);box-shadow:0 .8vmin 0 rgba(0,0,0,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:.6vmin;padding:1.2vmin 1.6vmin;text-align:center;min-height:0;overflow:hidden}
+.gcard:active{transform:translateY(.5vmin);box-shadow:0 .3vmin 0 rgba(0,0,0,.14)}
+.gcard .ic{font-size:clamp(30px,7vmin,90px);line-height:1}
+.gcard .nm{font-family:var(--head);font-weight:700;font-size:clamp(18px,3.3vmin,42px);line-height:1.1}
+.gcard .ds{font-size:clamp(13px,1.9vmin,24px);opacity:.8;line-height:1.25}
+
+/* play */
+.play{flex:1;min-height:0;background:var(--panel);border-radius:3vmin;box-shadow:0 .8vmin 0 rgba(0,0,0,.12);display:flex;flex-direction:column;
+  align-items:center;justify-content:space-evenly;padding:1.8vmin 2.4vmin;gap:1.2vmin;position:relative;overflow:hidden}
+.prompt{font-family:var(--head);font-weight:600;font-size:clamp(20px,3.6vmin,46px);text-align:center;line-height:1.15}
+.row{display:flex;align-items:center;justify-content:center;gap:2.4vmin;flex-wrap:wrap}
+.speak{width:max(70px,12vmin);height:max(70px,12vmin);border-radius:50%;border:none;background:var(--ink);color:#fff;font-size:clamp(30px,6vmin,76px);
+  box-shadow:0 .8vmin 0 rgba(0,0,0,.25);display:grid;place-items:center;padding:0;flex:none}
+.speak:active{transform:translateY(.5vmin);box-shadow:none}
+.speak.talking{animation:pulse .9s infinite}
+.pic{font-size:clamp(56px,15vmin,190px);line-height:1}
+.bigword{font-size:clamp(48px,13vmin,170px);font-weight:700;line-height:1.05;letter-spacing:.02em}
+.sentence{font-size:clamp(26px,6.4vmin,80px);font-weight:700;text-align:center;line-height:1.25}
+.blank{display:inline-block;min-width:3.2em;border-bottom:.6vmin solid var(--ink);text-align:center}
+.blank.good{color:var(--good);border-color:var(--good)}
+.choices{display:flex;flex-wrap:wrap;justify-content:center;gap:2vmin;max-width:100%}
+.card{background:#fff;border:.6vmin solid var(--ink);border-radius:2.4vmin;padding:.6vmin 2.6vmin;font-size:clamp(30px,7.4vmin,96px);font-weight:700;
+  min-width:max(120px,19vmin);min-height:max(72px,13vmin);box-shadow:0 .8vmin 0 var(--ink);line-height:1}
+.card.pics{font-size:clamp(50px,13vmin,160px);min-width:max(120px,22vmin);min-height:max(110px,20vmin)}
+.card:active{transform:translateY(.5vmin);box-shadow:0 .3vmin 0 var(--ink)}
+.card.good{background:var(--goodbg);border-color:var(--good);box-shadow:0 .8vmin 0 var(--good)}
+.card.bad{animation:shake .4s;background:var(--badbg);border-color:var(--bad);box-shadow:0 .8vmin 0 var(--bad)}
+.card.hint{animation:pulse 1s infinite;border-color:var(--good)}
+.card.dim{opacity:.35}
+@keyframes shake{20%,60%{transform:translateX(-1.2vmin)}40%,80%{transform:translateX(1.2vmin)}}
+@keyframes pulse{50%{transform:scale(1.07)}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+
+/* sound boxes, slots and tiles */
+.slots{display:flex;gap:1.2vmin;justify-content:center;flex-wrap:nowrap;margin-top:2.6vmin}
+.slots .gap{width:1.6vmin}
+.slot{min-width:clamp(60px,12vmin,160px);height:clamp(74px,15vmin,190px);border:.5vmin dashed var(--ink);border-radius:1.8vmin;background:#fff;
+  font-size:clamp(36px,9.6vmin,124px);font-weight:700;position:relative;padding:0 1vmin 2.2vmin;line-height:1}
+.slot.big{min-width:clamp(80px,17vmin,230px);height:clamp(100px,21vmin,260px);font-size:clamp(52px,14vmin,180px)}
+.slot.full{border-style:solid}
+.slot.heart{border-color:var(--accent);background:#ffe3ec}
+.slot.heart::before{content:'\2665';position:absolute;top:-.62em;left:50%;transform:translateX(-50%);color:var(--accent);font-size:.5em;animation:pop .4s}
+.slot.good{border-color:var(--good);background:var(--goodbg);border-style:solid}
+.slot.good.heart{background:#ffe3ec;border-color:var(--accent)}
+.slot.bad{border-color:var(--bad);background:var(--badbg);animation:shake .4s}
+.slot.nope{animation:shake .4s}
+.slot.ok{outline:.5vmin solid var(--good)}
+.slot.dig::after,.gph.dig::after{content:'';position:absolute;left:18%;right:18%;bottom:.9vmin;height:.6vmin;border-radius:1vmin;background:var(--ink);opacity:.5}
+.slot.one::after,.gph.one::after{content:'';position:absolute;left:50%;bottom:.7vmin;width:1.2vmin;height:1.2vmin;margin-left:-.6vmin;border-radius:50%;background:var(--ink);opacity:.5}
+.tiles{display:flex;flex-wrap:wrap;gap:1.4vmin;justify-content:center;max-width:94%}
+.tile{min-width:clamp(60px,11vmin,140px);height:clamp(60px,11vmin,140px);border:none;border-radius:1.6vmin;background:var(--ink);color:#fff;
+  font-size:clamp(32px,7.6vmin,96px);font-weight:700;padding:0 1.4vmin;box-shadow:0 .7vmin 0 rgba(0,0,0,.3);line-height:1}
+.tile:active{transform:translateY(.4vmin);box-shadow:none}
+.tile.used{visibility:hidden}
+.tile.glow{background:var(--accent)}
+.gword{display:flex;gap:.4vmin;justify-content:center}
+.gph{position:relative;border:none;background:transparent;font-size:clamp(56px,14vmin,180px);font-weight:700;padding:0 .4vmin 2.4vmin;line-height:1;border-radius:1.4vmin}
+.gph.lit{background:var(--hl)}
+
+/* sort bins */
+.bins{display:flex;gap:2vmin;justify-content:center;width:100%;flex:1;min-height:0;max-height:46vh}
+.bin{flex:1;max-width:34vmin;border:.6vmin solid var(--ink);border-radius:2.6vmin;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  padding:1vmin;box-shadow:0 .8vmin 0 var(--ink);min-height:0;overflow:hidden}
+.bin .bl{font-size:clamp(34px,8vmin,100px);font-weight:700;line-height:1.05}
+.bin .bk{font-size:clamp(16px,2.8vmin,34px);opacity:.85}
+.bin .bk b{display:block;font-size:2.2em;line-height:1.1}
+.bin .got{display:flex;flex-wrap:wrap;gap:.6vmin;justify-content:center;margin-top:.8vmin;font-size:clamp(14px,2.4vmin,30px)}
+.bin .got span{background:var(--goodbg);border-radius:1vmin;padding:0 .8vmin;animation:pop .3s}
+.bin.bad{animation:shake .4s;border-color:var(--bad)}
+.bin.hint{animation:pulse 1s infinite;border-color:var(--good)}
+.bin:active{transform:translateY(.5vmin);box-shadow:0 .3vmin 0 var(--ink)}
+
+/* footer progress */
+.dots{display:flex;gap:1vmin;align-items:center}
+.dot{width:max(18px,2.8vmin);height:max(18px,2.8vmin);border-radius:50%;background:rgba(255,255,255,.45);display:grid;place-items:center;font-size:max(12px,1.9vmin)}
+.dot.cur{outline:.5vmin solid #fff}
+.dot.star{background:#fff}
+.dot.miss{background:rgba(255,255,255,.8)}
+.timer{font-family:var(--head);font-weight:700;font-size:clamp(20px,3.6vmin,44px);color:#fff}
+
+/* overlay + modal */
+#overlay{position:fixed;inset:0;background:rgba(42,35,66,.55);display:grid;place-items:center;z-index:10;padding:2vmin}
+.modal{background:var(--panel);border-radius:3vmin;padding:2.4vmin 3vmin;width:min(96vw,1100px);max-height:94vh;display:flex;flex-direction:column;gap:1.4vmin;box-shadow:0 2vmin 5vmin rgba(0,0,0,.3)}
+.modal h2{font-family:var(--head);margin:0;font-size:clamp(22px,4vmin,48px)}
+.modal .scroll{overflow:auto;min-height:0;flex:1;user-select:text;-webkit-user-select:text}
+.endbox{text-align:center;display:flex;flex-direction:column;gap:1.6vmin;align-items:center;width:min(92vw,820px)}
+.stars{font-size:clamp(48px,12vmin,150px);letter-spacing:1vmin}
+.stars .off{opacity:.25;filter:grayscale(1)}
+.tabs{display:flex;gap:1vmin;flex-wrap:wrap}
+.tabs button{border:none;border-radius:999px;padding:.8vmin 2.2vmin;background:#fff;font-weight:700;min-height:48px}
+.tabs button.on{background:var(--ink);color:#fff}
+.rec-row{display:grid;grid-template-columns:1fr auto auto auto;gap:1vmin;align-items:center;padding:.6vmin 0;border-bottom:1px solid rgba(0,0,0,.08)}
+.rec-row .w{font-weight:700;font-size:clamp(18px,2.8vmin,34px)}
+.rec-row .w small{font-weight:400;opacity:.7;font-size:.6em;margin-left:1vmin}
+.rec-row .has{color:var(--good)}
+.mini{border:none;border-radius:1.2vmin;min-width:56px;height:48px;background:#fff;font-size:22px;box-shadow:0 .4vmin 0 rgba(0,0,0,.15)}
+.mini.rec{background:var(--bad);color:#fff}
+.mini.recording{animation:pulse .7s infinite}
+.field{display:flex;gap:1.4vmin;align-items:center;flex-wrap:wrap;margin:.6vmin 0}
+.field select{font:inherit;font-size:clamp(15px,2.1vmin,24px);padding:.6vmin;border-radius:1vmin;max-width:100%}
+.note{font-size:clamp(14px,1.9vmin,22px);opacity:.85;line-height:1.35}
+#toast{position:fixed;left:50%;bottom:9vh;transform:translateX(-50%);background:var(--ink);color:#fff;padding:1.2vmin 2.6vmin;border-radius:999px;
+  font-weight:700;opacity:0;transition:opacity .25s;pointer-events:none;z-index:20;max-width:90vw;text-align:center}
+#toast.show{opacity:1}
+.countbar{width:60%;height:1.4vmin;background:rgba(0,0,0,.1);border-radius:1vmin;overflow:hidden}
+.countbar i{display:block;height:100%;background:var(--accent);width:100%}
+.flash{animation:pop .4s}
+.bigbtns{display:flex;gap:3vmin}
+.bigbtns .card{font-size:clamp(28px,6.4vmin,80px);padding:1.6vmin 4vmin}
+
+.build-area{display:flex;flex-direction:column;align-items:center;gap:2.4vmin;width:100%}
+
+.picker{background:var(--panel);border-radius:2.4vmin;padding:1vmin 1.6vmin;display:flex;flex-direction:column;gap:.8vmin}
+.pk-head{display:flex;align-items:center;gap:1.2vmin}
+.pk-head .lbl{font-family:var(--head);font-weight:700;font-size:clamp(16px,2.6vmin,32px);flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:.9vmin}
+.chip{border:.35vmin solid var(--ink);border-radius:999px;background:#fff;font-weight:700;font-size:clamp(15px,2.4vmin,30px);padding:.5vmin 1.8vmin;min-height:max(44px,5.6vmin)}
+.chip.on{background:var(--ink);color:#fff}
+.chip.small{font-size:clamp(13px,1.9vmin,24px);min-height:max(40px,4.8vmin);border-width:.25vmin}
+.sortpick{display:grid;grid-template-columns:repeat(5,1fr);gap:1.6vmin;width:100%}
+.sortpick .card{font-size:clamp(22px,4.6vmin,60px);min-width:0;padding:1vmin}
+.slot.hintbox{animation:pulse 1s infinite;border-color:var(--accent);border-style:dashed}
+.slots.grouped{gap:1.4vmin;margin-top:5.4vmin;align-items:stretch}
+.grp{display:flex;gap:.7vmin;position:relative;border-radius:2.2vmin;padding:.7vmin;border:.4vmin solid transparent}
+.grp.multi{border-color:rgba(42,35,66,.45);background:rgba(42,35,66,.06)}
+.grp.heart{border-color:var(--accent);background:#ffe3ec}
+.grp.heart::before{content:'\2665';position:absolute;top:-5.6vmin;left:50%;transform:translateX(-50%);color:var(--accent);font-size:max(26px,5.4vmin);line-height:1;animation:pop .4s}
+.grp .slot{min-width:clamp(54px,10.5vmin,140px)}
+.pk-head .yr{display:flex;gap:.6vmin;padding-right:1vmin;margin-right:.4vmin;border-right:.3vmin solid rgba(42,35,66,.2)}
+.games.nine{grid-template-rows:repeat(3,1fr)}
+.games.nine .gcard{flex-direction:row;gap:1.4vmin;text-align:left;justify-content:flex-start;padding:.8vmin 1.8vmin}
+.games.nine .gcard .ic{font-size:clamp(26px,5.4vmin,70px)}
+.games.nine .gcard .nm{font-size:clamp(17px,2.8vmin,36px)}
+.games.nine .gcard .ds{font-size:clamp(12px,1.7vmin,22px)}
+.card.lit2{background:var(--hl)}
+
+.sortpic{position:relative;display:inline-flex;flex-direction:column;align-items:center}
+.sortpic .reveal{position:absolute;top:100%;left:-2em;right:-2em;text-align:center;font-family:'Andika','Century Gothic',sans-serif;font-size:clamp(22px,4.5vmin,48px);font-weight:700;color:#1d3557;background:#fff;border-radius:12px;padding:0 .4em;white-space:nowrap;animation:pop .3s}
+</style>
+<script type="application/json" id="voiceData">{}</script>
+</head><body class="sounds">
+<div style="background:#CDEFF6;position:relative;overflow:hidden;padding:8px 22px;"><div style="position:absolute;top:3px;left:36%;width:64px;height:20px;background:#fff;border-radius:999px;opacity:.85;"></div><div style="position:absolute;top:14px;left:42%;width:40px;height:14px;background:#fff;border-radius:999px;opacity:.85;"></div><a href="../index.html#word-games" style="position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;font-family:Fredoka,system-ui,sans-serif;font-weight:700;font-size:16px;color:#2B2440;text-decoration:none;"><span style="font-size:1.2em;line-height:1;">&larr;</span>Back to Mrs K's Learning Zone</a></div>
+<header class="top" id="top"></header><main id="stage"></main><footer class="bar" id="bar"></footer>
+<div id="overlay" hidden></div><div id="toast" role="status"></div>
+<script>
+const APP = { id: 'mk-sounds-prep', file: 'prep-sound-games.html', edition: 'prep' };
+/* =====================================================================
+   Mrs K's Learning Zone: shared game engine
+   (voice, recorder, rounds, builder). The word lists are in the
+   "GAME CONTENT" section further down this file.
+   ===================================================================== */
+const ORIGINAL_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+const $ = (s, el = document) => el.querySelector(s);
+function h(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (k === 'html') e.innerHTML = v;
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const k of kids.flat(9)) { if (k == null || k === false) continue; e.append(k.nodeType ? k : document.createTextNode(k)); }
+  return e;
+}
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const sample = (a, n) => shuffle(a).slice(0, n);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const uniq = a => [...new Set(a)];
+function toast(msg, ms = 2200) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), ms); }
+
+/* ---------- settings ---------- */
+const SKEY = APP.id + ':settings';
+const settings = Object.assign({ rate: 0.92, voiceURI: '', muted: false, track: 'y1', sel_prep: null, sel_y1: null, review: true, sentence: true }, safeJSON(localStorage.getItem(SKEY)) || {});
+settings.track = APP.edition;
+function saveSettings() { try { localStorage.setItem(SKEY, JSON.stringify(settings)); } catch (e) {} }
+function safeJSON(s) { try { return JSON.parse(s); } catch (e) { return null; } }
+
+/* ---------- recordings (teacher's own voice) ---------- */
+const VKEY = APP.id + ':voice';
+const embedded = safeJSON(($('#voiceData') || {}).textContent || '{}') || {};
+const localRec = safeJSON(localStorage.getItem(VKEY)) || {};
+const recordings = Object.assign({}, embedded);
+for (const [k, v] of Object.entries(localRec)) { if (v === null) delete recordings[k]; else recordings[k] = v; }
+function saveLocalRec() {
+  try { localStorage.setItem(VKEY, JSON.stringify(localRec)); return true; }
+  catch (e) { toast('This browser is full. Download the game file to keep your recordings.', 4000); return false; }
+}
+function setRecording(key, dataURL) { if (dataURL) { recordings[key] = dataURL; localRec[key] = dataURL; } else { delete recordings[key]; localRec[key] = null; } saveLocalRec(); }
+
+/* ---------- voice ---------- */
+let voices = [];
+function loadVoices() { if (!('speechSynthesis' in window)) return; voices = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)); }
+if ('speechSynthesis' in window) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+function scoreVoice(v) {
+  const n = v.name.toLowerCase(), l = v.lang.toLowerCase().replace('_', '-');
+  let s = 0;
+  /* Accent matters most: British voices say the short o in rock, sock and shop most clearly. American voices make it sound like short u. */
+  if (l === 'en-gb') s += 100; else if (l === 'en-ie') s += 85; else if (l === 'en-au' || l === 'en-nz') s += 70; else if (l === 'en-us') s -= 40; else s += 20;
+  if (/natural|neural|online/.test(n)) s += 30;
+  if (/premium|enhanced|siri/.test(n)) s += 25;
+  if (/google/.test(n)) s += 10;
+  if (/compact|espeak|bahh|bells|boing|bubbles|cellos|whisper|zarvox|trinoids|jester|organ|superstar|wobble|ralph|junior|kathy|grandma|grandpa|rocko|shelley|flo|eddy|reed|sandy|bad news|good news/.test(n)) s -= 80;
+  return s;
+}
+const isUS = v => !!v && /en[-_]us/i.test(v.lang);
+function bestVoice() {
+  if (settings.voiceURI) { const v = voices.find(v => v.voiceURI === settings.voiceURI); if (v) return v; }
+  return [...voices].sort((a, b) => scoreVoice(b) - scoreVoice(a))[0] || null;
+}
+let speakToken = 0, currentAudio = null;
+function stopAudio() { speakToken++; if (currentAudio) { try { currentAudio.pause(); } catch (e) {} currentAudio = null; } if ('speechSynthesis' in window) speechSynthesis.cancel(); }
+function playClip(src) { return new Promise(res => { const a = new Audio(src); currentAudio = a; a.onended = a.onerror = () => res(); a.play().catch(() => res()); }); }
+function tts(text) {
+  return new Promise(res => {
+    if (!('speechSynthesis' in window) || !text) return res();
+    const u = new SpeechSynthesisUtterance(text);
+    const v = bestVoice(); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-AU';
+    u.rate = settings.rate; u.pitch = 1;
+    let done = false; const fin = () => { if (!done) { done = true; res(); } };
+    u.onend = fin; u.onerror = fin; setTimeout(fin, 2000 + text.length * 160);
+    speechSynthesis.speak(u);
+  });
+}
+/* say([...]) plays parts in order. A part is {key, text}: the teacher recording for key if there is one, otherwise the computer voice reads text.
+   {key, text:null} = recording only (used for single sounds, which a computer voice cannot say properly). A number = pause in ms. */
+async function say(parts, btn) {
+  stopAudio(); const token = speakToken;
+  if (settings.muted) return;
+  if (btn) btn.classList.add('talking');
+  await sleep(40);
+  for (const p of parts) {
+    if (token !== speakToken) break;
+    if (typeof p === 'number') { await sleep(p); continue; }
+    if (typeof p === 'string') { await tts(p); continue; }
+    const rec = p.key && recordings[p.key];
+    if (rec) await playClip(rec); else if (p.text) await tts(p.text);
+  }
+  if (btn) btn.classList.remove('talking');
+}
+const hasRec = k => !!recordings[k];
+
+/* ---------- little sound effects ---------- */
+let actx;
+function tone(freqs, dur = 0.12, type = 'sine', vol = 0.12) {
+  if (settings.muted) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    let t = actx.currentTime;
+    for (const f of freqs) {
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = type; o.frequency.value = f; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      o.connect(g).connect(actx.destination); o.start(t); o.stop(t + dur); t += dur * 0.8;
+    }
+  } catch (e) {}
+}
+const sfx = { good: () => tone([660, 990], 0.13), bad: () => tone([240, 190], 0.16, 'triangle', 0.1), tap: () => tone([520], 0.05, 'sine', 0.06), win: () => tone([523, 659, 784, 1047], 0.17) };
+
+/* ---------- header + layout ---------- */
+function fullscreenBtn() {
+  return h('button', { class: 'iconbtn', title: 'Full screen', 'aria-label': 'Full screen', onclick: () => {
+    const d = document; if (!d.fullscreenElement && !d.webkitFullscreenElement) { (d.documentElement.requestFullscreen || d.documentElement.webkitRequestFullscreen || (() => {})).call(d.documentElement); }
+    else (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+  } }, '⛶');
+}
+function muteBtn() {
+  const b = h('button', { class: 'iconbtn', title: 'Sound on or off', 'aria-label': 'Sound on or off' }, settings.muted ? '🔇' : '🔊');
+  b.onclick = () => { settings.muted = !settings.muted; saveSettings(); b.textContent = settings.muted ? '🔇' : '🔊'; if (settings.muted) stopAudio(); };
+  return b;
+}
+function teacherBtn() {
+  const b = h('button', { class: 'iconbtn', title: 'Teachers: press and hold', 'aria-label': 'Teacher settings (press and hold)' }, '⚙️', h('span', { class: 'ring' }));
+  let t;
+  const start = e => { e.preventDefault(); b.classList.add('holding'); t = setTimeout(() => { b.classList.remove('holding'); openTeacher(); }, 1500); };
+  const end = () => { if (b.classList.contains('holding')) toast('Teachers: press and hold for 2 seconds'); b.classList.remove('holding'); clearTimeout(t); };
+  b.addEventListener('pointerdown', start); b.addEventListener('pointerup', end); b.addEventListener('pointerleave', () => { b.classList.remove('holding'); clearTimeout(t); });
+  b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') openTeacher(); });
+  return b;
+}
+function setHeader(...kids) { const t = $('#top'); t.replaceChildren(...kids); }
+function setFooter(...kids) { $('#bar').replaceChildren(...kids); }
+function openOverlay(content, onClose) {
+  const o = $('#overlay'); o.replaceChildren(content); o.hidden = false;
+  o.onclick = e => { if (e.target === o && onClose !== false) closeOverlay(); };
+}
+function closeOverlay() { const o = $('#overlay'); o.hidden = true; o.replaceChildren(); }
+
+/* ---------- rounds ---------- */
+/* ---------- choosing what to practise ---------- */
+/* APP.groups = [{ r, label }] in teaching order. Items carry wk = their group's r. */
+function selected() { const all = APP.groups.map(g => g.r); const s = (settings['sel_' + settings.track] || []).filter(r => all.includes(r)); return s.length ? s.sort((a, b) => a - b) : [all[0]]; }
+const maxSel = () => Math.max(...selected());
+function selLabel() { const s = selected(); if (s.length === APP.groups.length) return 'Everything'; const l = s.map(r => APP.groups.find(g => g.r === r).label); return l.length > 3 ? l.slice(0, 3).join(' \u00B7 ') + ' \u2026' : l.join(' \u00B7 '); }
+function groupPicker() {
+  const sel = new Set(selected());
+  const chips = APP.groups.map(g => h('button', { class: 'chip' + (sel.has(g.r) ? ' on' : ''), 'aria-pressed': sel.has(g.r) ? 'true' : 'false', onclick: () => {
+    if (sel.has(g.r)) { if (sel.size > 1) sel.delete(g.r); } else sel.add(g.r);
+    settings['sel_' + settings.track] = [...sel]; saveSettings(); showHub(); } }, g.label));
+  const allOn = sel.size === APP.groups.length;
+  return h('div', { class: 'picker' },
+    h('div', { class: 'pk-head' },
+      h('span', { class: 'lbl' }, APP.pickLabel),
+      h('button', { class: 'chip small' + (allOn ? ' on' : ''), onclick: () => { settings['sel_' + settings.track] = allOn ? [APP.groups[0].r] : APP.groups.map(g => g.r); saveSettings(); showHub(); } }, allOn ? 'Clear' : 'Choose all'),
+      h('button', { class: 'chip small' + (settings.review ? ' on' : ''), title: 'Adds some earlier items to every game for review', onclick: () => { settings.review = !settings.review; saveSettings(); showHub(); } }, (settings.review ? '\u2714 ' : '') + 'Mix in review')),
+    h('div', { class: 'chips' }, chips));
+}
+/* Picks n items from what is selected. With "Mix in review" on, about 30% come from earlier items (spaced review). all=true mixes everything up to the last selected item. */
+function buildRound(pool, n = 10, all = false) {
+  const sel = selected(), top = Math.max(...sel);
+  const upto = pool.filter(x => x.wk <= top);
+  const cur = pool.filter(x => sel.includes(x.wk));
+  if (all || !cur.length) return fill(upto.length ? upto : pool, n);
+  const old = settings.review ? upto.filter(x => !sel.includes(x.wk)) : [];
+  const nCur = old.length ? Math.round(n * 0.7) : n;
+  return shuffle([...fill(cur, nCur), ...fill(old, n - nCur)]);
+  function fill(src, k) { let out = []; if (!src.length) return out; while (out.length < k) out.push(...shuffle(src)); out = out.slice(0, k); for (let i = 1; i < out.length; i++) if (out[i] === out[i - 1] && src.length > 1) { const j = (i + 1) % out.length; [out[i], out[j]] = [out[j], out[i]]; } return out; }
+}
+/* Runs a round of items. render(item, done, ctx) draws one item into the play area and calls done(firstTry) when the child has finished it.
+   A missed item comes back once, three items later. */
+function runRound({ title, items, render, onExit, timed }) {
+  const total = items.length, queue = items.map(it => ({ it, again: false }));
+  const results = []; const missed = [];
+  let idx = 0, ended = false, timeLeft = timed || 0, timerEl, iv;
+  const play = h('div', { class: 'play' });
+  setHeader(h('button', { class: 'iconbtn', title: 'Back to games', 'aria-label': 'Back to games', onclick: () => { exit(); } }, '⬅️'),
+    h('div', { class: 'title' }, title, h('small', {}, selLabel())), muteBtn(), fullscreenBtn());
+  $('#stage').replaceChildren(play);
+  const dots = h('div', { class: 'dots' });
+  if (timed) { timerEl = h('div', { class: 'timer' }, timed + 's'); setFooter(timerEl); }
+  else { for (let i = 0; i < total; i++) dots.append(h('div', { class: 'dot' })); setFooter(dots); }
+  function exit() { ended = true; clearInterval(iv); stopAudio(); closeOverlay(); onExit(); }
+  function paintDots() { if (timed) return; [...dots.children].forEach((d, i) => { d.className = 'dot' + (i < results.length ? (results[i] ? ' star' : ' miss') : '') + (i === results.length ? ' cur' : ''); d.textContent = i < results.length ? (results[i] ? '⭐' : '•') : ''; }); }
+  let score = 0, attempts = 0;
+  function next() {
+    if (ended) return;
+    if (timed ? timeLeft <= 0 : idx >= queue.length) return finish();
+    const q = queue[idx]; paintDots();
+    play.replaceChildren(); play.classList.remove('flash'); void play.offsetWidth; play.classList.add('flash');
+    render(q.it, firstTry => {
+      if (ended) return;
+      if (timed) { attempts++; if (firstTry) score++; timerEl.textContent = timeLeft + 's  ⭐ ' + score; idx++; if (idx >= queue.length) { queue.push(...items.map(it => ({ it }))); } return next(); }
+      if (!q.again) { results.push(!!firstTry); if (!firstTry) { missed.push(q.it); queue.splice(Math.min(queue.length, idx + 4), 0, { it: q.it, again: true }); } }
+      idx++; setTimeout(next, 250);
+    }, { play, again: q.again });
+  }
+  if (timed) { iv = setInterval(() => { timeLeft--; timerEl.textContent = Math.max(0, timeLeft) + 's  ⭐ ' + score; if (timeLeft <= 0) { clearInterval(iv); finish(); } }, 1000); }
+  function finish() {
+    if (ended) return; ended = true; clearInterval(iv); stopAudio(); paintDots(); sfx.win();
+    const right = timed ? score : results.filter(Boolean).length, of = timed ? attempts : total;
+    const pct = of ? right / of : 0, stars = timed ? (right >= 15 ? 3 : right >= 8 ? 2 : 1) : pct >= 0.9 ? 3 : pct >= 0.7 ? 2 : 1;
+    let best = '';
+    if (timed) { const k = APP.id + ':best:' + title + ':' + settings.track + selected().join('-'); const b = +localStorage.getItem(k) || 0; if (right > b) { try { localStorage.setItem(k, right); } catch (e) {} best = right > 0 ? 'New best score!' : ''; } else best = 'Best so far: ' + b; }
+    const names = uniq(missed.map(m => m.w || m.word || m.label || '')).filter(Boolean);
+    openOverlay(h('div', { class: 'modal endbox' },
+      h('div', { class: 'stars' }, [0, 1, 2].map(i => h('span', { class: i < stars ? '' : 'off' }, '⭐'))),
+      h('h2', {}, timed ? `You read ${right} word${right === 1 ? '' : 's'}!` : `${right} out of ${of} first go!`),
+      best && h('div', { class: 'prompt' }, best),
+      names.length ? h('div', { class: 'note' }, 'Practise again: ', h('b', {}, names.join(', '))) : null,
+      h('div', { class: 'row' },
+        h('button', { class: 'pill', onclick: () => { closeOverlay(); runRound({ title, items: timed ? shuffle(items) : shuffle(items), render, onExit, timed }); } }, '🔁 Play again'),
+        h('button', { class: 'pill light', onclick: () => { closeOverlay(); onExit(); } }, '🏠 Games'))
+    ), false);
+  }
+  next();
+}
+
+/* ---------- tap-to-build (letters or sound tiles) ---------- */
+/* answer: array of strings (one per box). tiles: array of strings (shuffled). hearts: indexes of tricky boxes.
+   opts.groups: array of group sizes so letters of one sound sit together. */
+/* segs: [{ len, heart }] groups the letter boxes of one sound inside a larger box, with a heart above a tricky part. */
+function makeBuilder(container, { answer, tiles, hearts = [], showHearts = false, boxClass, groups, segs, onSolved, onWrong }) {
+  const slots = answer.map((a, i) => h('button', { class: 'slot' + (boxClass ? ' ' + boxClass(i) : '') + (!segs && showHearts && hearts.includes(i) ? ' heart' : ''), 'aria-label': 'box ' + (i + 1) }));
+  const filled = answer.map(() => null);
+  const tileEls = tiles.map(t => h('button', { class: 'tile' }, t));
+  let misses = 0, busy = false;
+  tileEls.forEach((el, ti) => el.addEventListener('click', () => {
+    if (busy || el.classList.contains('used')) return;
+    const si = filled.indexOf(null); if (si < 0) return;
+    filled[si] = ti; slots[si].textContent = tiles[ti]; slots[si].classList.add('full'); el.classList.add('used'); sfx.tap();
+    if (!filled.includes(null)) check();
+  }));
+  slots.forEach((s, si) => s.addEventListener('click', () => {
+    if (busy || s.classList.contains('lock')) return; const ti = filled[si]; if (ti == null) return;
+    filled[si] = null; s.textContent = ''; s.classList.remove('full', 'bad'); tileEls[ti].classList.remove('used');
+  }));
+  function check() {
+    const ok = answer.every((a, i) => tiles[filled[i]] === a);
+    if (ok) { slots.forEach(s => s.classList.add('good', 'lock')); sfx.good(); onSolved(misses === 0); return; }
+    misses++; sfx.bad(); busy = true;
+    answer.forEach((a, i) => { if (tiles[filled[i]] === a) slots[i].classList.add('good', 'lock'); else slots[i].classList.add('bad'); });
+    setTimeout(() => {
+      answer.forEach((a, i) => { if (slots[i].classList.contains('bad')) { const ti = filled[i]; filled[i] = null; slots[i].textContent = ''; slots[i].classList.remove('full', 'bad'); tileEls[ti].classList.remove('used'); } });
+      busy = false; onWrong && onWrong(misses);
+    }, 900);
+  }
+  let slotRow, grpEls = [];
+  if (segs) { slotRow = h('div', { class: 'slots grouped' }); let k = 0; segs.forEach(g => { const el = h('span', { class: 'grp' + (g.len > 1 ? ' multi' : '') + (g.heart && showHearts ? ' heart' : '') }); for (let j = 0; j < g.len; j++) el.append(slots[k++]); grpEls.push([el, g.heart]); slotRow.append(el); }); }
+  else if (groups) { slotRow = h('div', { class: 'slots' }); let k = 0; groups.forEach((g, gi) => { if (gi) slotRow.append(h('span', { class: 'gap' })); for (let j = 0; j < g; j++) slotRow.append(slots[k++]); }); }
+  else slotRow = h('div', { class: 'slots' }, slots);
+  const tileRow = h('div', { class: 'tiles' }, tileEls);
+  container.append(slotRow, tileRow);
+  return {
+    showHearts() { if (segs) grpEls.forEach(([el, hh]) => hh && el.classList.add('heart')); else hearts.forEach(i => slots[i].classList.add('heart')); },
+    glow(strs) { tileEls.forEach((t, i) => { if (strs.includes(tiles[i])) t.classList.add('glow'); }); },
+    slotRow, tileRow
+  };
+}
+
+/* ---------- teacher panel ---------- */
+let recBusy = false;
+async function recordInto(key, btn, onDone) {
+  if (recBusy) return;
+  if (!navigator.mediaDevices || !window.MediaRecorder) { toast('This browser cannot record. Try Chrome or Edge.'); return; }
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); }
+  catch (e) { toast('Microphone blocked. Allow the microphone for this page.', 3500); return; }
+  stopAudio(); recBusy = true;
+  const mime = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/webm', 'audio/ogg;codecs=opus'].find(m => window.MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || '';
+  const rec = new MediaRecorder(stream, mime ? { mimeType: mime, audioBitsPerSecond: 40000 } : {});
+  const chunks = []; rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+  const old = btn.textContent; btn.textContent = '■'; btn.classList.add('recording');
+  const stop = () => { if (rec.state === 'recording') rec.stop(); };
+  btn.onclick = stop; const auto = setTimeout(stop, 6000);
+  rec.onstop = () => {
+    clearTimeout(auto); stream.getTracks().forEach(t => t.stop()); btn.classList.remove('recording'); btn.textContent = old; recBusy = false;
+    const blob = new Blob(chunks, { type: rec.mimeType || mime || 'audio/webm' });
+    const fr = new FileReader(); fr.onload = () => { setRecording(key, fr.result); playClip(fr.result); onDone && onDone(); }; fr.readAsDataURL(blob);
+  };
+  rec.start();
+}
+function downloadWithVoice() {
+  const data = JSON.stringify(recordings);
+  const html = ORIGINAL_HTML.replace(/(<script type="application\/json" id="voiceData">)[\s\S]*?(<\/script>)/, (m, a, b) => a + data + b);
+  const a = h('a', { href: URL.createObjectURL(new Blob([html], { type: 'text/html' })), download: APP.file });
+  document.body.append(a); a.click(); a.remove();
+  toast('Downloaded ' + APP.file + '. Upload it to your website in place of the old one.', 4500);
+}
+function openTeacher(tab = 'voice') {
+  stopAudio();
+  const body = h('div', { class: 'scroll' });
+  const tabsEl = h('div', { class: 'tabs' });
+  const tabs = { voice: 'Computer voice', record: 'Record my voice', save: 'Save and share' };
+  for (const [k, v] of Object.entries(tabs)) tabsEl.append(h('button', { class: k === tab ? 'on' : '', onclick: () => openTeacher(k) }, v));
+  if (tab === 'voice') {
+    loadVoices();
+    const sel = h('select', { 'aria-label': 'Voice' }, h('option', { value: '' }, 'Best available (automatic)'), [...voices].sort((a, b) => scoreVoice(b) - scoreVoice(a)).map(v => h('option', { value: v.voiceURI, selected: v.voiceURI === settings.voiceURI }, `${v.name} (${v.lang})`)));
+    sel.onchange = () => { settings.voiceURI = sel.value; saveSettings(); tts('rock. shop. dog.'); };
+    const rate = h('select', { 'aria-label': 'Speed' }, [[0.8, 'Slower'], [0.92, 'Clear (recommended)'], [1, 'Normal']].map(([r, l]) => h('option', { value: r, selected: Math.abs(settings.rate - r) < 0.01 }, l)));
+    rate.onchange = () => { settings.rate = +rate.value; saveSettings(); tts('were. We were at the pool.'); };
+    const bv = bestVoice();
+    if (isUS(bv)) body.append(h('p', { class: 'note', style: 'background:#fff3c4;padding:1vmin 1.6vmin;border-radius:1.2vmin' }, '\u26A0\uFE0F This device only has American voices, so short o will sound wrong (rock sounds like \u201cruck\u201d). Use Microsoft Edge, add an Australian voice (see below), or record your own voice.'));
+    body.append(
+      h('p', { class: 'note' }, 'Your own recordings always play first. When a word has no recording, the computer voice reads it. The game picks the clearest British voice on this device, then Australian. Now using: ', h('b', {}, bv ? `${bv.name} (${bv.lang})` : 'no voice found')),
+      h('div', { class: 'field' }, h('b', {}, 'Voice:'), sel),
+      h('div', { class: 'field' }, h('b', {}, 'Speed:'), rate, h('button', { class: 'pill light', onclick: () => tts('they. They had fun at the beach.') }, '🔊 Test')),
+      h('p', { class: 'note' }, 'Clearest voices: in Microsoft Edge choose a voice with “Natural” in its name (e.g. Natasha or William, English Australia). On iPads, go to Settings › Accessibility › Spoken Content › Voices › English › Karen (Enhanced) and download it. Single sounds (like /sh/) are never read by the computer voice, because it cannot say a pure sound. Record those yourself in the next tab.'));
+  } else if (tab === 'record') {
+    const list = selected().flatMap(r => APP.recordList(r));
+    const done = list.filter(r => hasRec(r.key)).length;
+    body.append(h('div', { class: 'field' }, h('span', { class: 'note' }, `Showing: ${selLabel()} (change this on the main screen). ${done} of ${list.length} recorded. Tap ●, say it clearly once, then tap ■. Recording stops by itself after 6 seconds.`)));
+    for (const r of list) {
+      const tick = h('span', { class: 'has' }, hasRec(r.key) ? '✔' : '');
+      const recB = h('button', { class: 'mini rec', title: 'Record' }, '●');
+      recB.onclick = () => recordInto(r.key, recB, () => { tick.textContent = '✔'; });
+      body.append(h('div', { class: 'rec-row' },
+        h('div', { class: 'w' }, tick, ' ', r.label, r.hint ? h('small', {}, r.hint) : null),
+        h('button', { class: 'mini', title: 'Play', onclick: () => say([{ key: r.key, text: r.tts }]) }, '▶'),
+        recB,
+        h('button', { class: 'mini', title: 'Delete recording', onclick: () => { setRecording(r.key, null); tick.textContent = ''; toast('Recording removed'); } }, '🗑')));
+    }
+  } else {
+    const n = Object.keys(recordings).length;
+    body.append(
+      h('p', { class: 'note' }, `Your recordings are saved in this browser (${n} so far). To give every student your voice, download a new copy of the game with the recordings built in, then upload it to your website in place of the old file (same name: `, h('b', {}, APP.file), ').'),
+      h('div', { class: 'field' }, h('button', { class: 'pill', onclick: downloadWithVoice }, '⬇ Download game with my voice')),
+      h('p', { class: 'note' }, 'Tip: record in a quiet room, about a hand’s width from the microphone. Say pure sounds with no “uh” on the end (/m/ not “muh”).'));
+  }
+  openOverlay(h('div', { class: 'modal', style: 'height:94vh' },
+    h('div', { class: 'row', style: 'justify-content:space-between' }, h('h2', {}, 'Teacher settings'), h('button', { class: 'pill', onclick: closeOverlay }, 'Done')),
+    tabsEl, body));
+}
+
+/* =====================================================================
+   GAME CONTENT: Year 1 sounds (in teaching order)
+   GRAPHEMES: each sound, with a keyword picture and where the sound sits in it.
+   WORDS: s = the word split into sounds (one box per sound). e = picture (optional).
+   To add a word, copy a line and change it. Words are grouped automatically by the newest sound in them.
+   ===================================================================== */
+const GRAPHEMES = {
+  s: { d: 's', kw: 'sun', e: '☀️', pos: 'start', wk: 1 }, m: { d: 'm', kw: 'map', e: '🗺️', pos: 'start', wk: 1 },
+  t: { d: 't', kw: 'tent', e: '⛺', pos: 'start', wk: 1 }, a: { d: 'a', kw: 'ant', e: '🐜', pos: 'start', wk: 1 },
+  p: { d: 'p', kw: 'pig', e: '🐷', pos: 'start', wk: 1 }, i: { d: 'i', kw: 'insect', e: '🐞', pos: 'start', wk: 1 },
+  f: { d: 'f', kw: 'fish', e: '🐟', pos: 'start', wk: 1 }, r: { d: 'r', kw: 'rat', e: '🐀', pos: 'start', wk: 1 },
+  o: { d: 'o', kw: 'octopus', e: '🐙', pos: 'start', wk: 1 }, c: { d: 'c', kw: 'cat', e: '🐱', pos: 'start', wk: 1 },
+  d: { d: 'd', kw: 'dog', e: '🐶', pos: 'start', wk: 1 }, h: { d: 'h', kw: 'hat', e: '🎩', pos: 'start', wk: 1 },
+  e: { d: 'e', kw: 'egg', e: '🥚', pos: 'start', wk: 1 }, n: { d: 'n', kw: 'net', e: '🥅', pos: 'start', wk: 1 },
+  g: { d: 'g', kw: 'gift', e: '🎁', pos: 'start', wk: 1 }, l: { d: 'l', kw: 'leg', e: '🦵', pos: 'start', wk: 1 },
+  k: { d: 'k', kw: 'kite', e: '🪁', pos: 'start', wk: 1 }, u: { d: 'u', kw: 'umbrella', e: '☂️', pos: 'start', wk: 1 },
+  b: { d: 'b', kw: 'bat', e: '🦇', pos: 'start', wk: 1 }, j: { d: 'j', kw: 'jam', e: '🍯', pos: 'start', wk: 1 },
+  qu: { d: 'qu', kw: 'queen', e: '👸', pos: 'start', wk: 1 }, v: { d: 'v', kw: 'van', e: '🚐', pos: 'start', wk: 1 },
+  w: { d: 'w', kw: 'web', e: '🕸️', pos: 'start', wk: 1 }, x: { d: 'x', kw: 'box', e: '📦', pos: 'end', wk: 1 },
+  y: { d: 'y', kw: 'yo-yo', e: '🪀', pos: 'start', wk: 1 }, z: { d: 'z', kw: 'zebra', e: '🦓', pos: 'start', wk: 1 },
+  ff: { d: 'ff', kw: 'sniff', e: '👃', pos: 'end', wk: 2 }, ll: { d: 'll', kw: 'bell', e: '🔔', pos: 'end', wk: 2 },
+  ss: { d: 'ss', kw: 'hiss', e: '🐍', pos: 'end', wk: 2 }, zz: { d: 'zz', kw: 'buzz', e: '🐝', pos: 'end', wk: 2 },
+  ck: { d: 'ck', kw: 'duck', e: '🦆', pos: 'end', wk: 2 }, sh: { d: 'sh', kw: 'ship', e: '🚢', pos: 'start', wk: 2 },
+  wh: { d: 'wh', kw: 'whale', e: '🐋', pos: 'start', wk: 2 }, ch: { d: 'ch', kw: 'chick', e: '🐥', pos: 'start', wk: 3 },
+  th: { d: 'th', kw: 'thumb', e: '👍', pos: 'start', wk: 3 }, th2: { d: 'th', kw: 'feather', e: '🪶', pos: 'middle', wk: 3 },
+  oo: { d: 'oo', kw: 'moon', e: '🌙', pos: 'middle', wk: 3 }, oo2: { d: 'oo', kw: 'book', e: '📖', pos: 'middle', wk: 3 },
+  bb: { d: 'bb', kw: 'rabbit', e: '\uD83D\uDC07', pos: 'middle', wk: 1 },
+  ng: { d: 'ng', kw: 'ring', e: '💍', pos: 'end', wk: 4 }, ai: { d: 'ai', kw: 'rain', e: '🌧️', pos: 'middle', wk: 5 },
+  ay: { d: 'ay', kw: 'day', e: '🌞', pos: 'end', wk: 5 }, ee: { d: 'ee', kw: 'tree', e: '🌳', pos: 'end', wk: 6 },
+  ea: { d: 'ea', kw: 'leaf', e: '🍃', pos: 'middle', wk: 6 }, oa: { d: 'oa', kw: 'boat', e: '⛵', pos: 'middle', wk: 7 },
+  ow: { d: 'ow', kw: 'snow', e: '❄️', pos: 'end', wk: 7 }, y2: { d: 'y', kw: 'cry', e: '😢', pos: 'end', wk: 8 },
+  igh: { d: 'igh', kw: 'light', e: '💡', pos: 'middle', wk: 9 }, ue: { d: 'ue', kw: 'blue', e: '🔵', pos: 'end', wk: 10 },
+  ew: { d: 'ew', kw: 'stew', e: '🍲', pos: 'end', wk: 10 },
+};
+/* Sounds that are spelt more than one way. They are never wrong answers for each other. */
+const SAME_SOUND = [['c', 'k', 'ck'], ['f', 'ff'], ['l', 'll'], ['s', 'ss'], ['z', 'zz'], ['ai', 'ay'], ['ee', 'ea'], ['oa', 'ow'], ['y2', 'igh'], ['ue', 'ew'], ['w', 'wh'], ['th', 'th2'], ['oo', 'oo2'], ['y', 'y2'], ['b', 'bb']];
+/* Easily confused sounds: offered together as choices. */
+const CONFUSE = [['b', 'd', 'p'], ['m', 'n'], ['sh', 'ch', 'th'], ['e', 'i', 'a'], ['o', 'u', 'a'], ['f', 'v', 'th'], ['ng', 'n', 'ck'], ['ai', 'ee', 'oa'], ['ow', 'oa', 'oo'], ['igh', 'ai', 'ee'], ['ue', 'oo', 'ow'], ['qu', 'k', 'w'], ['wh', 'w', 'h']];
+
+const W = (wk, list) => list.trim().split(/\s*;\s*/).filter(Boolean).map(x => { const [s, e = ''] = x.trim().split(/\s+/); return { w: s.replace(/\|/g, '').replace(/2/g, ''), s: s.split('|'), e, wk }; });
+const WORDS = [
+  /* Early words for the first letter sets */
+  ...W(0, 'm|a|t; a|t; a|m; s|a|t; t|a|p 🚰; p|a|t; s|i|p; t|i|p; f|i|t; r|i|p; p|i|t; f|a|t; s|i|t; h|o|t 🔥; m|o|p; t|o|p; d|a|d; h|o|p; h|i|d; h|i|t; c|a|p 🧢; c|o|t; p|o|t; d|i|p; r|o|d; p|e|n 🖊️; t|e|n 🔟; l|o|g 🪵; l|i|d; p|e|g; d|i|g; p|i|n 📌; t|i|n 🥫; n|a|p; g|a|p; l|e|t; m|e|n; n|u|t 🥜; j|e|t ✈️; k|i|d; k|i|t; t|u|b; b|u|n; j|u|g; r|u|g; h|u|g 🤗; b|i|b; c|u|b; m|u|g; w|e|t; w|i|g; w|e|ll; h|i|ll; p|u|ff; m|e|ss; b|a|ck; n|e|ck; l|o|ck 🔒; k|i|ck; sh|e|d; d|i|sh 🍽️; c|a|sh 💵; qu|i|t; qu|a|ck; f|i|zz; j|a|zz; s|ee 👀; j|ee|p 🚙; ch|i|n; ch|o|p; m|u|ch; r|i|ch; v|e|t; y|a|k; y|e|ll; f|oo|d; c|oo|l; s|ay; w|ay'),
+  ...W(1, 'c|a|t 🐱; d|o|g 🐶; p|i|g 🐷; h|e|n 🐔; b|u|g 🐛; j|a|m 🍯; f|o|x 🦊; n|e|t 🥅; b|e|d 🛏️; m|a|p 🗺️; c|u|p ☕; r|a|t 🐀; b|u|s 🚌; l|e|g 🦵; h|a|t 🎩; v|a|n 🚐; w|e|b 🕸️; b|o|x 📦; s|u|n ☀️; s|i|x 6️⃣; y|e|s; y|u|m; y|e|t; qu|i|z; z|i|p; l|a|m|p; f|r|o|g 🐸; d|r|u|m 🥁; t|e|n|t ⛺; h|a|n|d ✋; c|r|a|b 🦀; g|i|f|t 🎁; n|e|s|t 🪺; f|l|a|g 🚩; m|i|l|k 🥛'),
+  ...W(2, 's|t|a|m|p; s|n|i|ff 👃; b|e|ll 🔔; h|i|ss 🐍; b|u|zz 🐝; d|u|ck 🦆; s|o|ck 🧦; r|o|ck 🪨; c|l|o|ck 🕰️; sh|e|ll 🐚; sh|i|p 🚢; f|i|sh 🐟; b|r|u|sh 🪥; wh|i|p; wh|e|n; d|o|ll 🪆; c|l|i|ff; d|r|e|ss 👗; t|r|u|ck 🚚; sh|o|p'),
+  ...W(3, 'ch|i|ck 🐥; ch|i|p|s 🍟; l|u|n|ch 🍱; b|e|n|ch 🪑; ch|e|s|t; b|a|th 🛁; m|o|th; th|i|n; th2|e|n; th2|i|s; m|oo|n 🌙; s|p|oo|n 🥄; b|oo2|k 📖; f|oo2|t 🦶; h|oo2|k 🪝; z|oo 🦓; r|oo|f; c|oo2|k; b|r|oo|m 🧹'),
+  ...W(4, 'r|i|ng 💍; k|i|ng 👑; w|i|ng 🪽; s|w|i|ng; s|o|ng 🎵; l|o|ng; s|u|n|s|e|t 🌅; h|o|t|d|o|g 🌭; b|a|th|t|u|b; l|i|p|s|t|i|ck 💄'),
+  ...W(5, 'r|a|bb|i|t 🐇; p|i|c|n|i|c 🧺; m|a|g|n|e|t 🧲; n|a|p|k|i|n; r|ai|n 🌧️; s|n|ai|l 🐌; t|r|ai|n 🚆; p|ai|n|t 🎨; t|ai|l; p|l|ay; t|r|ay; h|ay; s|p|r|ay; d|ay'),
+  ...W(6, 't|r|ee 🌳; b|ee 🐝; f|ee|t 🦶; sh|ee|p 🐑; l|ea|f 🍃; s|ea|l 🦭; t|ea 🍵; p|ea|ch 🍑; t|ee|th 🦷; b|ea|ch 🏖️; qu|ee|n 👸; g|r|ee|n; s|ea 🌊'),
+  ...W(7, 'b|oa|t ⛵; g|oa|t 🐐; s|oa|p 🧼; c|oa|t 🧥; t|oa|s|t 🍞; r|oa|d 🛣️; s|n|ow ❄️; b|ow|l 🥣; c|r|ow; b|l|ow; s|n|ow|m|a|n ⛄'),
+  ...W(8, 'c|r|y2 😢; f|l|y2 🪰; s|k|y2; s|p|y2 🕵️; f|r|y2 🍳; m|y2; d|r|y2'),
+  ...W(9, 'l|igh|t 💡; n|igh|t 🌃; h|igh; b|r|igh|t; f|igh|t; t|igh|t|s'),
+  ...W(10, 'b|l|ue 🔵; g|l|ue; t|r|ue; c|l|ue; s|t|ew 🍲; ch|ew; g|r|ew; n|ew 🆕; s|c|r|ew 🔩; f|l|ew'),
+];
+/* Groups shown on the main screen, in teaching order. */
+/* Groups shown on the main screen, in each year level's teaching order. 'blends' = words like frog and hand. */
+const TRACKS = {
+  prep: [['m s t a'], ['p i f r'], ['o c d h'], ['e n g l'], ['k u b j'], ['w ck ll ff ss'], ['sh qu ee z zz'], ['ch v x y'], ['wh th oo ng ay', 'wh th th2 oo oo2 ng ay'], ['Blends (frog, hand)', '', 'blends']],
+  y1: [['a\u2013z', 's m t a p i f r o c d h e n g l k u b j qu v w x y z'], ['ff ll ss zz'], ['ck'], ['sh wh'], ['ch'], ['th', 'th th2'], ['oo', 'oo oo2'], ['ng'],
+    ['Two-part words', 'bb', 'twopart'], ['ai ay'], ['ee ea'], ['oa ow'], ['y (cry)', 'y2'], ['igh'], ['ue ew']],
+};
+const TWO_PART = 'sunset hotdog bathtub lipstick rabbit picnic magnet napkin snowman'.split(' ');
+const VOWEL_SEG = /^(a|e|i|o|u|ai|ay|ee|ea|oa|ow|oo|oo2|igh|y2|ue|ew)$/;
+const hasBlend = segs => segs.some((k, i) => i > 0 && !VOWEL_SEG.test(k) && !VOWEL_SEG.test(segs[i - 1]));
+/* Made-up (alien) words for Real or Alien?, by group number (1 = a-z). Only use sounds from that group or earlier. */
+const ALIENS = { 0: 'tam sim mip fap rit tif mif rop dop hom cag pid fod lem nid lig jub kug buj nup bix vog yat zom frib glon stup plim trab fesk bost lunt gilp crom', 1: 'vop jid sut mef pog lun zin hib kem rab', 2: 'fiss zell lell', 3: 'gock nuck jeck', 4: 'shom shup whib shen', 5: 'chot chen chup', 6: 'thup thep thog', 7: 'choob zoot moop', 8: 'fong plong jing shung',
+  10: 'fain tay vaim nait zay', 11: 'veep zeeb leab teag mea', 12: 'loab toap fow moab joat zow', 13: 'vy gly zy twy', 14: 'migh vight chigh zight', 15: 'zue plew vue glew' };
+/* Sound Sort baskets. */
+const SORTS = [
+  { title: 'Middle sound', bins: ['a', 'i', 'o'], words: 'cat jam map hat rat van crab flag | pig six gift milk pin tin | dog fox box frog log' },
+  { title: 'ck, sh or ss?', bins: ['ck', 'sh', 'ss'], words: 'duck sock rock clock truck lock | ship fish brush dish cash | hiss dress kiss chess' },
+  { title: 'sh, ch or th?', bins: ['sh', 'ch', 'th'], words: 'ship fish brush dish shell sheep | chick chips lunch bench cheese peach | bath teeth thumb three' },
+  { title: 'ng, ck or th?', bins: ['ng', 'ck', 'th'], words: 'ring king wing song | duck sock rock truck | bath teeth thumb three' },
+  { title: 'ai or ay?', bins: ['ai', 'ay'], words: 'rain snail train paint nail | day crayon hay play spray pay' },
+  { title: 'ee or ea?', bins: ['ee', 'ea'], words: 'tree bee feet sheep teeth queen cheese | leaf seal tea peach beach sea' },
+  { title: 'oa or ow?', bins: ['oa', 'ow'], words: 'boat goat soap coat toast road | snow bowl snowman crow blow rainbow' },
+  { title: 'What does y say?', bins: ['y2', 'y'], words: 'cry fly spy fry | yak yell yum yawn yes' },
+  { title: 'igh or y?', bins: ['igh', 'y2'], words: 'light night fight flight | cry fly spy fry' },
+  { title: 'ue or ew?', bins: ['ue', 'ew'], words: 'blue clue statue barbecue | stew screw new dew news jewel' },
+];
+/* Splits a made-up word into sounds (longest spelling first), so it can be grouped like a real word. */
+function segment(w) { const ds = GKEYS0.filter(k => !/2$/.test(k)).sort((a, b) => b.length - a.length); const out = []; let i = 0; while (i < w.length) { const k = ds.find(d => w.startsWith(GRAPHEMES[d].d, i)); if (!k) return null; out.push(k); i += GRAPHEMES[k].d.length; }
+  if (out.length > 1 && out[out.length - 1] === 'y' && !out.slice(0, -1).some(k => VOWEL_SEG.test(k))) out[out.length - 1] = 'y2';
+  return out; }
+const GKEYS0 = Object.keys(GRAPHEMES);
+const ALIEN_LIST = Object.values(ALIENS).join(' ').split(' ').filter(Boolean).map(w => ({ w, s: segment(w) })).filter(a => a.s);
+APP.applyTrack = () => {
+  const tr = TRACKS[APP.edition];
+  GKEYS0.forEach(k => { GRAPHEMES[k].wk = 99; });
+  let blendR = 0, twoR = 99;
+  tr.forEach(([label, gs, special], i) => { (gs === undefined ? label : gs).split(' ').filter(Boolean).forEach(k => { GRAPHEMES[k].wk = i + 1; }); if (special === 'blends') blendR = i + 1; if (special === 'twopart') twoR = i + 1; });
+  const rankOf = (segs, w) => { let r = Math.max(...segs.map(k => GRAPHEMES[k].wk)); if (hasBlend(segs)) r = Math.max(r, blendR); if (w && TWO_PART.includes(w)) r = Math.max(r, twoR); return r; };
+  WORDS.forEach(w => { w.wk = rankOf(w.s, w.w); });
+  ALIEN_LIST.forEach(a => { a.wk = rankOf(a.s); });
+  SORTS.forEach(x => { x.wk = Math.max(...x.bins.map(k => GRAPHEMES[k].wk)); });
+  APP.groups = tr.map(([label], i) => ({ r: i + 1, label }));
+};
+APP.pickLabel = 'Choose sounds:';
+APP.applyTrack();
+
+/* ---------- derived ---------- */
+const wordBy = Object.fromEntries(WORDS.map(w => [w.w, w]));
+const G = k => GRAPHEMES[k];
+const GKEYS = Object.keys(GRAPHEMES);
+const taughtG = w => GKEYS.filter(k => G(k).wk <= w);
+const sameSound = (a, b) => a === b || SAME_SOUND.some(g => g.includes(a) && g.includes(b));
+const sayW = (wd, btn) => say([{ key: 'w:' + wd.w, text: wd.w + '.' }], btn);
+/* A single sound: teacher recording if there is one. Otherwise the keyword and where to listen. */
+/* Example words for a sound: the keyword plus every picture word that has the sound once, at the start, at the end, or as the middle of 3 sounds. */
+const VOWELISH = /^(a|e|i|o|u|ai|ay|ee|ea|oa|ow|oo|oo2|igh|y2|ue|ew)$/;
+const EXAMPLES = {};
+GKEYS.forEach(k => {
+  const g = G(k), out = [{ w: g.kw, e: g.e, pos: g.pos }];
+  WORDS.forEach(wd => {
+    if (!wd.e || wd.w === g.kw || wd.s.filter(x => x === k).length !== 1) return;
+    const i = wd.s.indexOf(k), last = wd.s.length - 1;
+    const pos = i === 0 ? 'start' : i === last ? 'end' : (wd.s.length === 3 || (VOWELISH.test(k) && wd.s.length === 4)) ? 'middle' : null;
+    if (pos) out.push({ w: wd.w, e: wd.e, pos });
+  });
+  EXAMPLES[k] = out;
+});
+let lastEx = '';
+function pickExample(k) { const list = EXAMPLES[k]; let ex = list[Math.floor(Math.random() * list.length)]; if (list.length > 1 && ex.w === lastEx) ex = list.find(x => x.w !== lastEx); lastEx = ex.w; return ex; }
+const whereText = pos => pos === 'start' ? 'the first sound in' : pos === 'end' ? 'the last sound in' : 'the middle sound in';
+/* A single sound: teacher recording if there is one. Otherwise an example word and where to listen. */
+function saySound(k, ex, btn) {
+  if (hasRec('g:' + k)) return say([{ key: 'g:' + k }], btn);
+  return sayKeyword(ex, btn);
+}
+function sayKeyword(ex, btn) { return say([{ key: 'w:' + ex.w, text: ex.w + '.' }, 150, `Find ${whereText(ex.pos)} ${ex.w}.`], btn); }
+function distractG(k, n, week) {
+  const taught = taughtG(week).filter(x => !sameSound(x, k) && G(x).d !== G(k).d);
+  const near = uniq(CONFUSE.filter(g => g.includes(k)).flat()).filter(x => taught.includes(x));
+  const out = []; for (const x of [...shuffle(near), ...shuffle(taught)]) { if (out.length >= n) break; if (!out.some(o => G(o).d === G(x).d || sameSound(o, x))) out.push(x); }
+  return out;
+}
+
+/* Sound Pop choices that make children think: other spellings of the same sound (ai / ay) and look-alikes (a). */
+const LOOKS = { bb: ['b', 'd'], ai: ['ay', 'a', 'i'], ay: ['ai', 'a', 'y'], ee: ['ea', 'e'], ea: ['ee', 'e', 'a'], oa: ['ow', 'o', 'a'], ow: ['oa', 'o', 'w'], igh: ['y2', 'i', 'g'], y2: ['igh', 'i'],
+  ue: ['ew', 'u', 'e'], ew: ['ue', 'e', 'w'], ck: ['c', 'k'], ff: ['f'], ll: ['l'], ss: ['s'], zz: ['z'], sh: ['ch', 's', 'h'], ch: ['sh', 'c', 'h'], th: ['t', 'h', 'sh'], th2: ['t', 'h'],
+  wh: ['w', 'h'], ng: ['n', 'g'], qu: ['k', 'w'], oo: ['o', 'u'], oo2: ['o', 'u'], b: ['d', 'p'], d: ['b', 'p'], p: ['b', 'q'], m: ['n', 'w'], n: ['m', 'h'] };
+function popOptions(k, n, top) {
+  const ok = x => G(x) && G(x).wk <= top && x !== k && G(x).d !== G(k).d;
+  const want = (LOOKS[k] || []).filter(ok);
+  const out = [];
+  for (const x of [...want, ...distractG(k, 6, top)]) { if (out.length >= n) break; if (!out.some(o => G(o).d === G(x).d)) out.push(x); }
+  return out;
+}
+
+/* ---------- hub ---------- */
+const LISTEN_GAMES = [
+  { ic: '\uD83C\uDFB5', nm: 'Rhyme Time', ds: 'Listen. Which one rhymes?', fn: gameRhyme },
+  { ic: '\uD83D\uDC4F', nm: 'Clap the Beats', ds: 'How many claps (syllables)?', fn: gameBeats },
+  { ic: '\uD83D\uDC42', nm: 'Same First Sound', ds: 'Find the picture that starts the same.', fn: gameFirstSound }];
+const PHONICS_GAMES = [
+  { ic: '🫧', nm: 'Sound Pop', ds: 'Hear a sound. Pop the letters that make it.', fn: gamePop },
+  { ic: '🧱', nm: 'Word Builder', ds: 'Hear a word. Build it, one sound per box.', fn: gameBuilder },
+  { ic: '🖼️', nm: 'Read It, Match It', ds: 'Read the word. Find its picture.', fn: gameReadMatch },
+  { ic: '🧺', nm: 'Sound Sort', ds: 'Look and listen. Which sound is in the word?', fn: gameSort },
+  { ic: '👽', nm: 'Real or Alien?', ds: 'Read it. Is it a real word or an alien word?', fn: gameAlien },
+  { ic: '⚡', nm: 'Speedy Reader', ds: 'Read and match as many as you can in 60 seconds.', fn: gameSpeedy },
+];
+function showHub() {
+  stopAudio();
+  setHeader(h('div', { class: 'title' }, (APP.edition === 'prep' ? '\uD83D\uDD24 Prep Sound Games' : '\uD83D\uDD24 Sound Games'), h('small', {}, 'Mrs K\u2019s Learning Zone \u00B7 ' + (APP.edition === 'prep' ? 'Prep' : 'Year 1') + '')), teacherBtn(), fullscreenBtn());
+  const GAMES = APP.edition === 'prep' ? [...LISTEN_GAMES, ...PHONICS_GAMES] : PHONICS_GAMES;
+  const grid = h('div', { class: 'games' + (GAMES.length > 6 ? ' nine' : '') }, GAMES.map(g => h('button', { class: 'gcard', onclick: () => g.fn() }, h('div', { class: 'ic' }, g.ic), ...(GAMES.length > 6 ? [h('div', {}, h('div', { class: 'nm' }, g.nm), h('div', { class: 'ds' }, g.ds))] : [h('div', { class: 'nm' }, g.nm), h('div', { class: 'ds' }, g.ds)]))));
+  $('#stage').replaceChildren(groupPicker(), grid);
+  setFooter();
+}
+function speakBtn(fn) { const b = h('button', { class: 'speak', 'aria-label': 'Hear it again' }, '🔊'); b.onclick = () => fn(b); return b; }
+const wpool = (w, needPic) => WORDS.filter(x => x.wk <= w && (!needPic || x.e));
+
+/* 1. Sound Pop: hear a sound, tap the grapheme. */
+function gamePop() {
+  let items = buildRound(GKEYS.map(k => ({ k, wk: G(k).wk, label: G(k).d })), 10);
+  /* Never more than 3 of the same sound in a row */
+  for (let i = 3; i < items.length; i++) if (items[i].k === items[i - 1].k && items[i].k === items[i - 2].k && items[i].k === items[i - 3].k) { const j = items.findIndex((x, m) => m > i && x.k !== items[i].k); if (j > 0) [items[i], items[j]] = [items[j], items[i]]; }
+  let streak = 0;
+  runRound({ title: 'Sound Pop', items, onExit: showHub, render: (it, done, { play }) => {
+    const k = it.k, g = G(k);
+    const n = Math.min(6, 3 + Math.floor(streak / 2));
+    const opts = shuffle([k, ...popOptions(k, n - 1, maxSel())]);
+    /* If another spelling of the same sound is a choice, the child needs the keyword and its position (rain: middle = ai). */
+    const needKw = opts.some(o => o !== k && sameSound(o, k));
+    const rec = hasRec('g:' + k) && !needKw;
+    const ex = pickExample(k);
+    const sayIt = b => needKw ? sayKeyword(ex, b) : saySound(k, ex, b);
+    const hear = speakBtn(b => sayIt(b));
+    let tries = 0;
+    const cards = opts.map(o => h('button', { class: 'card' }, G(o).d));
+    cards.forEach((c, i) => c.onclick = () => {
+      if (opts[i] === k) { c.classList.add('good'); sfx.good(); streak = tries ? 0 : streak + 1; setTimeout(() => done(tries === 0), 800); }
+      else { tries++; c.classList.remove('bad'); void c.offsetWidth; c.classList.add('bad'); sfx.bad(); cards[opts.indexOf(k)].classList.add('hint'); sayIt(hear); }
+    });
+    play.append(h('div', { class: 'row' }, hear, rec ? h('div', { class: 'prompt' }, 'Pop the sound you hear!') : h('div', { class: 'row' }, h('span', { class: 'pic' }, ex.e), h('div', { class: 'prompt' }, ex.pos === 'start' ? 'First sound?' : ex.pos === 'end' ? 'Last sound?' : 'Middle sound?'))),
+      h('div', { class: 'choices' }, cards));
+    sayIt(hear);
+  } });
+}
+
+/* 2. Word Builder: hear a word, build it in sound boxes. */
+function gameBuilder() {
+  const items = buildRound(WORDS, 8);
+  runRound({ title: 'Word Builder', items, onExit: showHub, render: (wd, done, { play }) => {
+    const hear = speakBtn(b => sayW(wd, b));
+    const top = Math.max(maxSel(), wd.wk);
+    /* Other spellings of the same sounds first (rain: ay; duck: c, k), then look-alikes. */
+    const alts = wd.s.flatMap(k => SAME_SOUND.filter(g => g.includes(k)).flat().filter(x => x !== k && !(k.length === 1 && x.length === 1)));
+    const pool = uniq([...shuffle(alts), ...wd.s.flatMap(k => distractG(k, 1, top))]).filter(x => G(x).wk <= top && !wd.s.some(s => G(s).d === G(x).d));
+    const extra = []; for (const x of pool) { if (extra.length >= 4) break; if (!extra.some(e => G(e).d === G(x).d)) extra.push(x); }
+    const answer = wd.s.map(k => G(k).d);
+    play.append(h('div', { class: 'row' }, hear, h('div', { class: 'prompt' }, 'Listen. One sound in each box.')));
+    const area = h('div', { class: 'build-area' }); play.append(area);
+    makeBuilder(area, { answer, tiles: shuffle([...answer, ...extra.map(x => G(x).d)]), boxClass: i => (answer[i].length > 1 ? 'dig' : 'one'),
+      onSolved: clean => { area.prepend(h('div', { class: 'pic flash' }, wd.e || '✔️')); sayW(wd); setTimeout(() => done(clean), 1300); },
+      onWrong: () => sayW(wd, hear) });
+    sayW(wd, hear);
+  } });
+}
+
+/* shows a word split into sound buttons (dot = one letter, line = two or more letters) */
+function soundButtons(wd) {
+  return h('div', { class: 'gword' }, wd.s.map(k => { const b = h('button', { class: 'gph ' + (G(k).d.length > 1 ? 'dig' : 'one') }, G(k).d);
+    b.onclick = () => { b.classList.add('lit'); setTimeout(() => b.classList.remove('lit'), 600); if (hasRec('g:' + k)) say([{ key: 'g:' + k }]); }; return b; }));
+}
+
+/* 3. Read It, Match It: decode, then choose the picture. Pictures only after reading. */
+const picPool = () => { const p = WORDS.filter(w => w.e && w.wk <= maxSel()); return p.length >= 4 ? p : WORDS.filter(w => w.e && w.wk < 99).sort((a, b) => a.wk - b.wk).slice(0, 8); };
+function renderReadMatch(wd, done, play, nPics = 3, fast = false) {
+  let others = sample(wpool(Math.max(maxSel(), wd.wk), true).filter(x => x.w !== wd.w && x.e !== wd.e), nPics - 1);
+  if (others.length < nPics - 1) others = sample(picPool().filter(x => x.w !== wd.w && x.e !== wd.e), nPics - 1);
+  const opts = shuffle([wd, ...others]);
+  let tries = 0;
+  const cards = opts.map(o => h('button', { class: 'card pics', 'aria-label': o.w }, o.e));
+  cards.forEach((c, i) => c.onclick = () => {
+    if (opts[i] === wd) { c.classList.add('good'); sfx.good(); if (!fast) sayW(wd); setTimeout(() => done(tries === 0), fast ? 250 : 1000); }
+    else { tries++; c.classList.remove('bad'); void c.offsetWidth; c.classList.add('bad'); sfx.bad(); if (fast) { setTimeout(() => done(false), 400); } else if (tries >= 2) { cards[opts.indexOf(wd)].classList.add('hint'); sayW(wd); } }
+  });
+  const picsRow = h('div', { class: 'choices' }, cards);
+  play.append(h('div', { class: 'prompt' }, fast ? 'Read it. Tap the picture!' : 'Sound it out. Blend it. Then find the picture.'), soundButtons(wd));
+  if (fast) play.append(picsRow);
+  else { const go = h('button', { class: 'pill', onclick: () => { go.replaceWith(picsRow); } }, 'I read it! Show the pictures ➡'); play.append(go); }
+}
+function gameReadMatch() {
+  runRound({ title: 'Read It, Match It', items: (() => { const r = buildRound(WORDS.filter(w => w.e), 10); return uniq(r).length >= 3 ? r : shuffle([...picPool(), ...picPool()]).slice(0, 10); })(), onExit: showHub, render: (wd, done, { play }) => renderReadMatch(wd, done, play) });
+}
+
+/* 4. Sound Sort: which basket does the word go in? */
+function gameSort() {
+  stopAudio();
+  setHeader(h('button', { class: 'iconbtn', 'aria-label': 'Back to games', onclick: showHub }, '\u2B05\uFE0F'), h('div', { class: 'title' }, 'Sound Sort', h('small', {}, 'Choose the sounds to sort')), muteBtn(), fullscreenBtn());
+  const sel = selected();
+  const cards = SORTS.filter(x => x.wk < 99).map(x => h('button', { class: 'card' + (x.bins.some(k => sel.includes(G(k).wk)) ? ' good' : ''), onclick: () => playSort(x) }, x.bins.map(k => G(k).d).join(' \u00B7 '), h('div', { class: 'note' }, x.title)));
+  $('#stage').replaceChildren(h('div', { class: 'play' }, h('div', { class: 'prompt' }, 'Which sounds do you want to sort?'), h('div', { class: 'sortpick' }, cards)));
+  setFooter();
+}
+function playSort(cfg) {
+  const words = cfg.words.split('|').flatMap((grp, bi) => grp.trim().split(/\s+/).map(w => ({ w, bin: bi, wk: 1 })));
+  const kws = cfg.bins.map(k => G(k).kw);
+  const items = shuffle(words.filter(x => !kws.includes(x.w))).slice(0, 10);
+  runRound({ title: 'Sound Sort: ' + cfg.title, items, onExit: gameSort, render: (it, done, { play }) => {
+    const wd = wordBy[it.w] || { w: it.w };
+    let tries = 0;
+    const bins = cfg.bins.map((k, bi) => h('button', { class: 'bin' }, h('div', { class: 'bl' }, G(k).d), h('div', { class: 'bk' }, h('b', {}, G(k).e), G(k).kw)));
+    /* Picture and audio only: the word is shown only after the right sound is chosen. */
+    const pic = h('span', { class: 'pic sortpic', 'aria-label': 'picture' }, picOf(it.w) || '\u2753');
+    bins.forEach((b, bi) => b.onclick = () => {
+      if (bi === it.bin) { sfx.good(); b.classList.add('hint'); pic.append(h('div', { class: 'reveal' }, it.w)); sayW(wd); setTimeout(() => done(tries === 0), 1300); }
+      else { tries++; sfx.bad(); b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); bins[it.bin].classList.add('hint'); }
+    });
+    play.append(h('div', { class: 'row' }, pic, speakBtn(b => sayW(wd, b))), h('div', { class: 'bins' }, bins));
+    setTimeout(() => sayW(wd), 300);
+  } });
+}
+
+/* 5. Real or Alien? Decode real and made-up words. */
+function gameAlien() {
+  const sel = selected(), top = maxSel();
+  const real = WORDS.filter(w => w.wk <= top), cur = real.filter(r => sel.includes(r.wk));
+  const alUp = ALIEN_LIST.filter(a => a.wk <= top), alNow = alUp.filter(a => sel.includes(a.wk)), alOld = alUp.filter(a => !sel.includes(a.wk));
+  const aliensNow = alNow.length ? alNow : alUp.length ? alUp : sample(ALIEN_LIST.filter(a => a.wk < 99), 8);
+  const pickReal = uniq([...sample(cur.length >= 3 ? cur : real, 3), ...sample(real, 8)]).slice(0, 5);
+  const pickAlien = uniq([...sample(aliensNow, 3), ...sample(alOld.length && settings.review ? alOld : aliensNow, 6)]).slice(0, 5).map(a => a.w);
+  const items = shuffle([...pickReal.map(r => ({ w: r.w, real: true, e: r.e || '\u2705', wk: r.wk })), ...pickAlien.map(a => ({ w: a, real: false, wk: 1 }))]).slice(0, 10);
+  runRound({ title: 'Real or Alien?', items, onExit: showHub, render: (it, done, { play }) => {
+    const word = h('div', { class: 'bigword' }, it.w);
+    const res = h('div', { class: 'pic' }, ' ');
+    let answered = false;
+    const choose = real => {
+      if (answered) return; answered = true;
+      const ok = real === it.real;
+      if (ok) sfx.good(); else sfx.bad();
+      res.textContent = it.real ? it.e : '👽'; res.classList.add('flash');
+      if (it.real) sayW(wordBy[it.w]);
+      toast(ok ? (it.real ? 'Yes! A real word.' : 'Yes! An alien word.') : (it.real ? 'It’s a real word: ' + it.w : 'It’s an alien word!'), 1500);
+      setTimeout(() => done(ok), 1700);
+    };
+    play.append(h('div', { class: 'prompt' }, 'Read the word. Real or alien?'), word, res,
+      h('div', { class: 'bigbtns' }, h('button', { class: 'card', onclick: () => choose(true) }, '🧒 Real'), h('button', { class: 'card', onclick: () => choose(false) }, '👽 Alien')));
+  } });
+}
+
+/* 6. Speedy Reader: 60 seconds of fast reading (best for children already accurate in Read It, Match It). */
+function gameSpeedy() {
+  runRound({ title: 'Speedy Reader', items: (() => { const r = buildRound(WORDS.filter(w => w.e), 40); return uniq(r).length >= 3 ? r : [0, 1, 2, 3, 4].flatMap(() => shuffle(picPool())); })(), timed: 60, onExit: showHub,
+    render: (wd, done, { play }) => renderReadMatch(wd, done, play, 2, true) });
+}
+
+
+/* ---------- listening games (no letters) for early Prep ---------- */
+/* Extra pictures used only in listening games */
+const PICS = { key: '🔑', mail: '📬', car: '🚗', star: '⭐', ham: '🍖', vest: '🦺', whale: '🐋', banana: '🍌',
+  dinosaur: '🦕', kangaroo: '🦘', elephant: '🐘', butterfly: '🦋', tomato: '🍅', computer: '💻', crocodile: '🐊',
+  zebra: '🦓', octopus: '🐙', umbrella: '☂️', rainbow: '🌈', pencil: '✏️', apple: '🍎', monkey: '🐒', rocket: '🚀',
+  lion: '🦁', mouse: '🐭', horse: '🐴', house: '🏠', sock: '🧦', six: '6️⃣',
+  kiss: '💋', chess: '♟️', cheese: '🧀', thumb: '👍', three: '3️⃣', nail: '💅', day: '🌞', crayon: '🖍️', hay: '🌾', play: '🛝', spray: '🧴', pay: '💳',
+  crow: '🐦‍⬛', blow: '🌬️', yak: '🐃', yell: '📢', yum: '😋', yawn: '🥱', yes: '✅', fight: '🥊', flight: '🛫', clue: '🔍', statue: '🗽', barbecue: '🍖',
+  dew: '💧', news: '📰', jewel: '💎' };
+const picOf = w => (wordBy[w] && wordBy[w].e) || PICS[w] || (Object.values(GRAPHEMES).find(g => g.kw === w) || {}).e;
+const RHYMES = ['cat hat rat bat', 'dog frog log', 'hen pen ten', 'bug hug', 'sock rock clock lock', 'bee tree key tea sea', 'ring king wing', 'boat goat coat', 'moon spoon',
+  'bell shell', 'fish dish', 'snail whale mail', 'car star', 'fox box', 'jam ham', 'nest vest', 'house mouse'].map(x => x.split(' '));
+const BEATS = { 1: 'cat dog sun fish duck frog bee tree boat moon ship house', 2: 'rabbit picnic magnet sunset hotdog lipstick snowman zebra rainbow pencil apple monkey rocket lion',
+  3: 'octopus umbrella banana dinosaur kangaroo elephant butterfly tomato computer crocodile' };
+const sameStart = (a, b) => sameSound(wordBy[a].s[0], wordBy[b].s[0]);
+/* Says the intro, then names each picture while it lights up. Stops if anything else starts speaking. */
+async function sayChoices(intro, words, cards, btn) {
+  let p = say(intro, btn), t = speakToken; await p; if (t !== speakToken) return;
+  for (let i = 0; i < words.length; i++) {
+    if (settings.muted) return;
+    cards[i].classList.add('lit2'); p = say([{ key: 'w:' + words[i], text: words[i] + '.' }]); t = speakToken; await p; cards[i].classList.remove('lit2');
+    if (t !== speakToken) return; await sleep(120);
+  }
+}
+function pickGame({ title, items, intro, target, choices, isRight, after }) {
+  runRound({ title, items, onExit: showHub, render: (it, done, { play }) => {
+    const words = shuffle(choices(it)); let tries = 0;
+    const cards = words.map(w => h('button', { class: 'card pics', 'aria-label': w }, picOf(w)));
+    const hear = speakBtn(b => sayChoices(intro(it), words, cards, b));
+    cards.forEach((c, i) => c.onclick = () => {
+      if (isRight(it, words[i])) { c.classList.add('good'); say(after(it, words[i])); setTimeout(() => done(tries === 0), 2600); }
+      else { tries++; c.classList.remove('bad'); void c.offsetWidth; c.classList.add('bad'); sfx.bad(); say([{ key: 'w:' + words[i], text: words[i] + '.' }]); if (tries >= 2) cards.forEach((x, j) => isRight(it, words[j]) && x.classList.add('hint')); }
+    });
+    play.append(h('div', { class: 'row' }, hear, h('span', { class: 'pic' }, picOf(target(it))), h('div', { class: 'prompt' }, title === 'Rhyme Time' ? 'Which one rhymes?' : 'Same first sound?')), h('div', { class: 'choices' }, cards));
+    sayChoices(intro(it), words, cards, hear);
+  } });
+}
+function gameRhyme() {
+  const items = Array.from({ length: 8 }, () => { const fam = RHYMES[Math.random() * RHYMES.length | 0]; const [a, b] = sample(fam, 2); return { w: a, ans: b, fam, wk: 1 }; });
+  pickGame({ title: 'Rhyme Time', items, target: it => it.w,
+    intro: it => [{ key: 'w:' + it.w, text: it.w + '.' }, 150, `Which one rhymes with ${it.w}?`],
+    choices: it => [it.ans, ...sample(RHYMES.filter(f => f !== it.fam).flat(), 2)],
+    isRight: (it, w) => it.fam.includes(w), after: (it, w) => [{ key: 'w:' + w, text: w + '.' }, 250, { key: 'w:' + it.w, text: it.w + '.' }, 250, 'They rhyme!'] });
+}
+function gameFirstSound() {
+  const pics = WORDS.filter(w => w.e && !VOWEL_SEG.test(w.s[0]));
+  const items = Array.from({ length: 8 }, () => { const t = pics[Math.random() * pics.length | 0]; const same = pics.filter(p => p.w !== t.w && p.e !== t.e && sameStart(p.w, t.w)); return same.length ? { w: t.w, ans: same[Math.random() * same.length | 0].w, wk: 1 } : null; }).filter(Boolean);
+  pickGame({ title: 'Same First Sound', items, target: it => it.w,
+    intro: it => [{ key: 'w:' + it.w, text: it.w + '.' }, 150, `Which one starts with the same sound as ${it.w}?`],
+    choices: it => [it.ans, ...sample(pics.filter(p => !sameStart(p.w, it.w) && p.e !== picOf(it.ans)), 2).map(p => p.w)],
+    isRight: (it, w) => sameStart(w, it.w), after: (it, w) => [{ key: 'w:' + w, text: w + '.' }, 250, { key: 'w:' + it.w, text: it.w + '.' }, 250, 'Same first sound!'] });
+}
+function gameBeats() {
+  const all = Object.entries(BEATS).flatMap(([n, ws]) => ws.split(' ').map(w => ({ w, n: +n, wk: 1 })));
+  const items = shuffle([...sample(all.filter(x => x.n === 1), 3), ...sample(all.filter(x => x.n === 2), 4), ...sample(all.filter(x => x.n === 3), 3)]);
+  runRound({ title: 'Clap the Beats', items, onExit: showHub, render: (it, done, { play }) => {
+    const hear = speakBtn(b => say([{ key: 'w:' + it.w, text: it.w + '.' }, 300, { key: 'w:' + it.w, text: it.w + '.' }], b));
+    let tries = 0;
+    const btns = [1, 2, 3].map(n => h('button', { class: 'card' }, '👏'.repeat(n), h('div', { class: 'note' }, String(n))));
+    btns.forEach((b, i) => b.onclick = () => {
+      if (i + 1 === it.n) { b.classList.add('good'); sfx.good(); setTimeout(() => done(tries === 0), 900); }
+      else { tries++; b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); sfx.bad(); say([{ key: 'w:' + it.w, text: it.w + '.' }]); if (tries >= 2) btns[it.n - 1].classList.add('hint'); }
+    });
+    play.append(h('div', { class: 'row' }, hear, h('span', { class: 'pic' }, picOf(it.w)), h('div', { class: 'prompt' }, 'Say it and clap it. How many claps?')), h('div', { class: 'choices' }, btns));
+    say([{ key: 'w:' + it.w, text: it.w + '.' }, 300, 'Say it and clap it.'], hear);
+  } });
+}
+
+/* ---------- teacher record list ---------- */
+APP.recordList = r => {
+  const out = [];
+  GKEYS.filter(k => G(k).wk === r).forEach(k => out.push({ key: 'g:' + k, label: G(k).d, hint: 'pure sound, as in ' + G(k).kw, tts: null }));
+  GKEYS.filter(k => G(k).wk === r).forEach(k => out.push({ key: 'w:' + G(k).kw, label: G(k).kw, hint: 'keyword', tts: G(k).kw }));
+  WORDS.filter(w => w.wk === r).forEach(w => out.push({ key: 'w:' + w.w, label: w.w, hint: 'word', tts: w.w }));
+  return uniq(out.map(o => o.key)).map(k => out.find(o => o.key === k));
+};
+showHub();
+
+</script></body></html>

@@ -96,6 +96,26 @@
   .video-title { font-family: var(--font-display); font-weight: 700; font-size: 1rem; }
   .video-desc { font-size: 0.83rem; font-weight: 600; color: rgba(43,36,64,0.65); }
 
+  /* WORD GAMES: YEAR LEVELS */
+  .year-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 28px; }
+  .year-panel { background: var(--paper); border-radius: 28px; padding: 24px; box-shadow: 0 8px 0 rgba(43,36,64,0.14); scroll-margin-top: 20px; }
+  .year-head { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+  .year-emoji { width: 72px; height: 72px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.4rem; line-height: 1; flex-shrink: 0; }
+  #prep .year-emoji { background: var(--yellow); }
+  #year1 .year-emoji { background: var(--blue); }
+  .year-title { font-family: var(--font-display); font-weight: 800; font-size: 2rem; line-height: 1.05; margin: 0; }
+  .year-sub { font-size: 0.95rem; font-weight: 700; color: rgba(43,36,64,0.6); margin: 2px 0 0; }
+  .year-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 18px; }
+  .year-cards .card { padding: 22px; box-shadow: 0 6px 0 rgba(43,36,64,0.12); transition: transform 0.15s; }
+  .year-cards .card:hover, .year-cards .card:focus-visible { transform: translateY(-4px); }
+  .year-cards .card-title { font-size: 1.3rem; }
+
+  /* HERO: CLASS QUICK LINKS */
+  .class-row { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin-top: 26px; }
+  .class-btn { display: inline-flex; align-items: center; gap: 12px; padding: 14px 28px 14px 16px; border-radius: 999px; font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; color: var(--ink); text-decoration: none; box-shadow: 0 6px 0 rgba(43,36,64,0.16); transition: transform 0.15s; }
+  .class-btn:hover, .class-btn:focus-visible { transform: translateY(-3px); }
+  .class-btn span { width: 46px; height: 46px; border-radius: 50%; background: var(--paper); display: flex; align-items: center; justify-content: center; font-size: 1.6rem; }
+
   /* GROWN-UPS PORCH */
   .porch-zone { background: var(--yellow-dim); }
   .porch-panel { display: flex; gap: 40px; align-items: center; background: var(--paper); border-radius: 26px; padding: 40px 44px; box-shadow: 0 8px 0 rgba(43,36,64,0.12); }
@@ -133,6 +153,11 @@
     .zone-icon svg { width: 24px; height: 24px; }
     .zone-title { font-size: 1.4rem; }
     .porch-panel { flex-direction: column; align-items: flex-start; gap: 20px; padding: 28px 24px; }
+    .year-grid { grid-template-columns: 1fr; gap: 22px; }
+    .year-panel { padding: 18px; }
+    .year-title { font-size: 1.6rem; }
+    .year-emoji { width: 58px; height: 58px; font-size: 2rem; }
+    .class-btn { font-size: 1.1rem; padding: 10px 22px 10px 12px; }
     .footer { padding: 36px 20px 32px; }
   }
 </style>
@@ -152,6 +177,10 @@
   <div class="hero-copy">
     <h1>Pick a path and play!</h1>
     <p>Games and videos for reading, spelling and maths &mdash; made for Early Years, P&ndash;2.</p>
+    <div class="class-row">
+      <a class="class-btn" href="#prep" style="background:var(--yellow);"><span>🐣</span>Prep Word Games</a>
+      <a class="class-btn" href="#year1" style="background:var(--blue);"><span>⭐</span>Year 1 Word Games</a>
+    </div>
     <div class="legend-row">
       <span class="legend-chip own"><svg viewBox="0 0 24 24"><path d="M12 3l1.6 5.4L19 10l-5.4 1.6L12 17l-1.6-5.4L5 10l5.4-1.6L12 3z"/></svg>Mrs K's own game</span>
       <span class="legend-chip ext"><svg viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8M7 5H6a1 1 0 00-1 1v12a1 1 0 001 1h12a1 1 0 001-1v-1"/></svg>Opens another site</span>
@@ -192,24 +221,48 @@
     <div class="zone-icon"><svg viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1z"/></svg></div>
     <div>
       <h2 class="zone-title">Word Games</h2>
-      <p class="zone-tag">Tricky words &amp; digraphs</p>
+      <p class="zone-tag">Sounds &amp; tricky words &mdash; find your class!</p>
     </div>
   </div>
-  <div class="card-grid">
-    <a class="card" href="tricky_words_1.html" style="background:var(--coral-dim);">
-      <div class="card-icon" style="background:var(--coral);">📖</div>
-      <span class="card-badge own" style="background:var(--coral);"><svg viewBox="0 0 24 24"><path d="M12 3l1.6 5.4L19 10l-5.4 1.6L12 17l-1.6-5.4L5 10l5.4-1.6L12 3z"/></svg>Mrs K's Creation</span>
-      <p class="card-title">"said" &mdash; Tricky Words Game</p>
-      <p class="card-desc">Listen to the word and match it &mdash; then spell it out!</p>
-      <span class="card-play own">Play &rarr;</span>
-    </a>
-    <a class="card" href="Diagraphs_T1.html" style="background:var(--coral-dim);">
-      <div class="card-icon" style="background:var(--coral);">🔤</div>
-      <span class="card-badge own" style="background:var(--coral);"><svg viewBox="0 0 24 24"><path d="M12 3l1.6 5.4L19 10l-5.4 1.6L12 17l-1.6-5.4L5 10l5.4-1.6L12 3z"/></svg>Mrs K's Creation</span>
-      <p class="card-title">Digraphs Game &middot; Term 1</p>
-      <p class="card-desc">Listen to the digraphs &mdash; match and create the words!</p>
-      <span class="card-play own">Play &rarr;</span>
-    </a>
+  <div class="year-grid">
+    <div class="year-panel" id="prep">
+      <div class="year-head"><span class="year-emoji">🐣</span><div><h3 class="year-title">Prep / Foundation</h3><p class="year-sub">Prep games start here!</p></div></div>
+      <div class="year-cards">
+      <a class="card" href="english/prep-sound-games.html" style="background:var(--yellow-dim);">
+        <div class="card-icon" style="background:var(--yellow);">🔤</div>
+        <span class="card-badge own" style="background:var(--yellow);"><svg viewBox="0 0 24 24"><path d="M12 3l1.6 5.4L19 10l-5.4 1.6L12 17l-1.6-5.4L5 10l5.4-1.6L12 3z"/></svg>Mrs K's Creation</span>
+        <p class="card-title">Prep Sound Games</p>
+        <p class="card-desc">Listen for sounds, match letters and build words!</p>
+        <span class="card-play own">Play &rarr;</span>
+      </a>
+      <a class="card" href="english/prep-tricky-word-games.html" style="background:var(--yellow-dim);">
+        <div class="card-icon" style="background:var(--yellow);">📖</div>
+        <span class="card-badge own" style="background:var(--yellow);"><svg viewBox="0 0 24 24"><path d="M12 3l1.6 5.4L19 10l-5.4 1.6L12 17l-1.6-5.4L5 10l5.4-1.6L12 3z"/></svg>Mrs K's Creation</span>
+        <p class="card-title">Prep Tricky Words</p>
+        <p class="card-desc">Hear it, find it, read it &mdash; tricky word games!</p>
+        <span class="card-play own">Play &rarr;</span>
+      </a>
+      </div>
+    </div>
+    <div class="year-panel" id="year1">
+      <div class="year-head"><span class="year-emoji">⭐</span><div><h3 class="year-title">Year 1</h3><p class="year-sub">Year 1 games start here!</p></div></div>
+      <div class="year-cards">
+      <a class="card" href="english/sound-games.html" style="background:var(--blue-dim);">
+        <div class="card-icon" style="background:var(--blue);">🔤</div>
+        <span class="card-badge own" style="background:var(--blue);"><svg viewBox="0 0 24 24"><path d="M12 3l1.6 5.4L19 10l-5.4 1.6L12 17l-1.6-5.4L5 10l5.4-1.6L12 3z"/></svg>Mrs K's Creation</span>
+        <p class="card-title">Year 1 Sound Games</p>
+        <p class="card-desc">Digraphs, blending and spelling with your sounds!</p>
+        <span class="card-play own">Play &rarr;</span>
+      </a>
+      <a class="card" href="english/tricky-word-games.html" style="background:var(--blue-dim);">
+        <div class="card-icon" style="background:var(--blue);">📖</div>
+        <span class="card-badge own" style="background:var(--blue);"><svg viewBox="0 0 24 24"><path d="M12 3l1.6 5.4L19 10l-5.4 1.6L12 17l-1.6-5.4L5 10l5.4-1.6L12 3z"/></svg>Mrs K's Creation</span>
+        <p class="card-title">Year 1 Tricky Words</p>
+        <p class="card-desc">Hear it, find it, read it &mdash; tricky word games!</p>
+        <span class="card-play own">Play &rarr;</span>
+      </a>
+      </div>
+    </div>
   </div>
   <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" style="margin-top:44px;"><path d="M0,20 C 260,60 520,0 780,25 C 1040,50 1260,5 1440,25 L1440,70 L0,70 Z" fill="var(--lilac)"/></svg>
 </section>
