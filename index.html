@@ -122,6 +122,13 @@
   .year-cards .card { padding: 22px; box-shadow: 0 6px 0 rgba(43,36,64,0.12); transition: transform 0.15s; }
   .year-cards .card:hover, .year-cards .card:focus-visible { transform: translateY(-4px); }
   .year-cards .card-title { font-size: 1.3rem; }
+  .card.pipcard { background: #cfeee0 url(images/prep-sound-games/prep-card.webp) center bottom/cover no-repeat; padding-bottom: 16px; }
+  .pipcard .pc-text { background: rgba(255,250,235,0.88); border-radius: 16px; padding: 10px 14px; display: flex; flex-direction: column; gap: 4px; align-self: flex-start; max-width: 100%; }
+  .pipcard .pc-text p { margin: 0; }
+  .pipcard .card-desc { flex: none; color: rgba(43,36,64,0.85); }
+  .pipcard .pc-foot { margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+  .pipcard .pc-pip { height: 108px; width: auto; display: block; margin-bottom: -6px; filter: drop-shadow(0 4px 4px rgba(0,0,0,0.18)); }
+  .pipcard .card-play { align-self: flex-end; }
 
 
   /* GROWN-UPS PORCH */
@@ -234,12 +241,16 @@
     <div class="year-panel" id="prep">
       <div class="year-head"><span class="year-emoji">🐣</span><div><h3 class="year-title">Prep / Foundation</h3><p class="year-sub">Prep games start here!</p></div></div>
       <div class="year-cards">
-      <a class="card" href="english/prep-sound-games.html" style="background:linear-gradient(180deg,rgba(255,250,235,0) 0%,rgba(255,250,235,.55) 38%,rgba(255,250,235,.9) 58%,rgba(255,250,235,.94) 100%),url(images/prep-sound-games/prep-card.webp) center top/cover no-repeat,var(--yellow-dim);">
-        <div class="card-icon" style="background:var(--yellow);"><img src="images/prep-sound-games/pip_prep_welcome.webp" alt="" width="62" height="76" style="height:70px;width:auto;"></div>
+      <a class="card pipcard" href="english/prep-sound-games.html">
         <span class="card-badge own" style="background:var(--yellow);"><svg viewBox="0 0 24 24"><path d="M12 3l1.6 5.4L19 10l-5.4 1.6L12 17l-1.6-5.4L5 10l5.4-1.6L12 3z"/></svg>Mrs K's Creation</span>
-        <p class="card-title">Prep Sound Games</p>
-        <p class="card-desc">Listen for sounds, match letters and build words!</p>
-        <span class="card-play own">Play &rarr;</span>
+        <div class="pc-text">
+          <p class="card-title">Prep Sound Games</p>
+          <p class="card-desc">Listen for sounds, match letters and build words!</p>
+        </div>
+        <div class="pc-foot">
+          <img class="pc-pip" src="images/prep-sound-games/pip_prep_welcome.webp" alt="" width="246" height="300">
+          <span class="card-play own">Play &rarr;</span>
+        </div>
       </a>
       <a class="card" href="english/prep-tricky-word-games.html" style="background:var(--yellow-dim);">
         <div class="card-icon" style="background:var(--yellow);">📖</div>
