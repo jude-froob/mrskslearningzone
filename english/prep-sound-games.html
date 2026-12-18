@@ -192,6 +192,18 @@ body.sounds:has(.games.nine){background:#3fb0a3 url(../images/prep-sound-games/p
 body:has(.games.nine) header.top{background:#f4fffaee;border-radius:24px;margin:1.2vmin 2.2vmin 1.2vmin;padding:.8vmin 1.8vmin}
 .games.nine .gcard{border-radius:22px;box-shadow:0 4px 0 #10473944}
 @media(orientation:portrait){body.sounds:has(.games.nine){background-image:url(../images/prep-sound-games/prep-tall.webp)}}
+/* Phones: game names only on the menu. Short screens (phone sideways): let the menu scroll. */
+@media (max-width:600px),(max-height:500px){
+  #stage .games .gcard .ds{display:none}
+  #stage .games .gcard{flex-direction:column;text-align:center;justify-content:center;gap:.6vmin;padding:1vmin}
+  #stage .games .gcard .nm{font-size:clamp(15px,4.2vmin,22px)}
+}
+@media (max-height:600px){
+  html:has(#stage .games),body:has(#stage .games){height:auto;overflow:auto}
+  body:has(#stage .games){min-height:100dvh}
+  #stage .games{flex:none;grid-template-rows:none;grid-auto-rows:auto}
+  #stage .games .gcard{min-height:130px}
+}
 </style>
 <script type="application/json" id="voiceData">{}</script>
 </head><body class="sounds">
