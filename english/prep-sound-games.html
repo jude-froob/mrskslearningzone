@@ -184,6 +184,13 @@ footer.bar{display:flex;justify-content:center;align-items:center;gap:1vmin;padd
 
 .sortpic{position:relative;display:inline-flex;flex-direction:column;align-items:center}
 .sortpic .reveal{position:absolute;top:100%;left:-2em;right:-2em;text-align:center;font-family:'Andika','Century Gothic',sans-serif;font-size:clamp(22px,4.5vmin,48px);font-weight:700;color:#1d3557;background:#fff;border-radius:12px;padding:0 .4em;white-space:nowrap;animation:pop .3s}
+
+/* Pip pictures + rainforest background (Prep hub only) */
+.gcard .ic img{display:block;width:clamp(58px,11vmin,120px);height:auto;pointer-events:none}
+body.sounds:has(.games.nine){background:#3fb0a3 url(../images/prep-sound-games/prep-wide.webp) center/cover no-repeat;--panel:rgba(247,255,251,.94)}
+body:has(.games.nine) header.top{background:#f4fffaee;border-radius:24px;margin:1.2vmin 2.2vmin 1.2vmin;padding:.8vmin 1.8vmin}
+.games.nine .gcard{border-radius:22px;box-shadow:0 4px 0 #10473944}
+@media(orientation:portrait){body.sounds:has(.games.nine){background-image:url(../images/prep-sound-games/prep-tall.webp)}}
 </style>
 <script type="application/json" id="voiceData">{}</script>
 </head><body class="sounds">
@@ -679,22 +686,22 @@ function popOptions(k, n, top) {
 
 /* ---------- hub ---------- */
 const LISTEN_GAMES = [
-  { ic: '\uD83C\uDFB5', nm: 'Rhyme Time', ds: 'Listen. Which one rhymes?', fn: gameRhyme },
-  { ic: '\uD83D\uDC4F', nm: 'Clap the Beats', ds: 'How many claps (syllables)?', fn: gameBeats },
-  { ic: '\uD83D\uDC42', nm: 'Same First Sound', ds: 'Find the picture that starts the same.', fn: gameFirstSound }];
+  { ic: '\uD83C\uDFB5', img: 'pip_01_rhyme_time', nm: 'Rhyme Time', ds: 'Listen. Which one rhymes?', fn: gameRhyme },
+  { ic: '\uD83D\uDC4F', img: 'pip_02_clap_the_beats', nm: 'Clap the Beats', ds: 'How many claps (syllables)?', fn: gameBeats },
+  { ic: '\uD83D\uDC42', img: 'pip_03_same_first_sound', nm: 'Same First Sound', ds: 'Find the picture that starts the same.', fn: gameFirstSound }];
 const PHONICS_GAMES = [
-  { ic: '🫧', nm: 'Sound Pop', ds: 'Hear a sound. Pop the letters that make it.', fn: gamePop },
-  { ic: '🧱', nm: 'Word Builder', ds: 'Hear a word. Build it, one sound per box.', fn: gameBuilder },
-  { ic: '🖼️', nm: 'Read It, Match It', ds: 'Read the word. Find its picture.', fn: gameReadMatch },
-  { ic: '🧺', nm: 'Sound Sort', ds: 'Look and listen. Which sound is in the word?', fn: gameSort },
-  { ic: '👽', nm: 'Real or Alien?', ds: 'Read it. Is it a real word or an alien word?', fn: gameAlien },
-  { ic: '⚡', nm: 'Speedy Reader', ds: 'Read and match as many as you can in 60 seconds.', fn: gameSpeedy },
+  { ic: '🫧', img: 'pip_04_sound_pop', nm: 'Sound Pop', ds: 'Hear a sound. Pop the letters that make it.', fn: gamePop },
+  { ic: '🧱', img: 'pip_05_word_builder', nm: 'Word Builder', ds: 'Hear a word. Build it, one sound per box.', fn: gameBuilder },
+  { ic: '🖼️', img: 'pip_06_read_it_match_it', nm: 'Read It, Match It', ds: 'Read the word. Find its picture.', fn: gameReadMatch },
+  { ic: '🧺', img: 'pip_07_sound_sort', nm: 'Sound Sort', ds: 'Look and listen. Which sound is in the word?', fn: gameSort },
+  { ic: '👽', img: 'pip_08_real_or_alien', nm: 'Real or Alien?', ds: 'Read it. Is it a real word or an alien word?', fn: gameAlien },
+  { ic: '⚡', img: 'pip_09_speedy_reader', nm: 'Speedy Reader', ds: 'Read and match as many as you can in 60 seconds.', fn: gameSpeedy },
 ];
 function showHub() {
   stopAudio();
   setHeader(h('div', { class: 'title' }, (APP.edition === 'prep' ? '\uD83D\uDD24 Prep Sound Games' : '\uD83D\uDD24 Sound Games'), h('small', {}, 'Mrs K\u2019s Learning Zone \u00B7 ' + (APP.edition === 'prep' ? 'Prep' : 'Year 1') + '')), teacherBtn(), fullscreenBtn());
   const GAMES = APP.edition === 'prep' ? [...LISTEN_GAMES, ...PHONICS_GAMES] : PHONICS_GAMES;
-  const grid = h('div', { class: 'games' + (GAMES.length > 6 ? ' nine' : '') }, GAMES.map(g => h('button', { class: 'gcard', onclick: () => g.fn() }, h('div', { class: 'ic' }, g.ic), ...(GAMES.length > 6 ? [h('div', {}, h('div', { class: 'nm' }, g.nm), h('div', { class: 'ds' }, g.ds))] : [h('div', { class: 'nm' }, g.nm), h('div', { class: 'ds' }, g.ds)]))));
+  const grid = h('div', { class: 'games' + (GAMES.length > 6 ? ' nine' : '') }, GAMES.map(g => h('button', { class: 'gcard', onclick: () => g.fn() }, h('div', { class: 'ic' }, g.img ? h('img', { src: '../images/prep-sound-games/' + g.img + '.webp', alt: '', draggable: 'false' }) : g.ic), ...(GAMES.length > 6 ? [h('div', {}, h('div', { class: 'nm' }, g.nm), h('div', { class: 'ds' }, g.ds))] : [h('div', { class: 'nm' }, g.nm), h('div', { class: 'ds' }, g.ds)]))));
   $('#stage').replaceChildren(groupPicker(), grid);
   setFooter();
 }
