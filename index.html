@@ -124,6 +124,7 @@
   .year-cards .card-title { font-size: 1.3rem; }
   .card.pipcard { background: #cfeee0 url(images/prep-sound-games/prep-card.webp) center bottom/cover no-repeat; padding-bottom: 16px; }
   .pipcard .pc-text { background: rgba(255,250,235,0.88); border-radius: 16px; padding: 10px 14px; display: flex; flex-direction: column; gap: 4px; align-self: flex-start; max-width: 100%; }
+  .card.pipcard.y1 { background: #96d9b6 url(images/year1-sound-games/year1-card.webp) center bottom/cover no-repeat; }
   .pipcard .pc-text p { margin: 0; }
   .pipcard .card-desc { flex: none; color: rgba(43,36,64,0.85); }
   .pipcard .pc-foot { margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
@@ -264,12 +265,16 @@
     <div class="year-panel" id="year1">
       <div class="year-head"><span class="year-emoji">⭐</span><div><h3 class="year-title">Year 1</h3><p class="year-sub">Year 1 games start here!</p></div></div>
       <div class="year-cards">
-      <a class="card" href="english/sound-games.html" style="background:var(--blue-dim);">
-        <div class="card-icon" style="background:var(--blue);">🔤</div>
+      <a class="card pipcard y1" href="english/sound-games.html">
         <span class="card-badge own" style="background:var(--blue);"><svg viewBox="0 0 24 24"><path d="M12 3l1.6 5.4L19 10l-5.4 1.6L12 17l-1.6-5.4L5 10l5.4-1.6L12 3z"/></svg>Mrs K's Creation</span>
-        <p class="card-title">Year 1 Sound Games</p>
-        <p class="card-desc">Digraphs, blending and spelling with your sounds!</p>
-        <span class="card-play own">Play &rarr;</span>
+        <div class="pc-text">
+          <p class="card-title">Year 1 Sound Games</p>
+          <p class="card-desc">Digraphs, blending and spelling with your sounds!</p>
+        </div>
+        <div class="pc-foot">
+          <img class="pc-pip" src="images/year1-sound-games/pip_year1_welcome.webp" alt="" width="243" height="300">
+          <span class="card-play own">Play &rarr;</span>
+        </div>
       </a>
       <a class="card" href="english/tricky-word-games.html" style="background:var(--blue-dim);">
         <div class="card-icon" style="background:var(--blue);">📖</div>
