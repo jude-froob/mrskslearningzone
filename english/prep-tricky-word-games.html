@@ -181,6 +181,13 @@ footer.bar{display:flex;justify-content:center;align-items:center;gap:1vmin;padd
 .games.nine .gcard .nm{font-size:clamp(17px,2.8vmin,36px)}
 .games.nine .gcard .ds{font-size:clamp(12px,1.7vmin,22px)}
 .card.lit2{background:var(--hl)}
+/* Beau pictures + Hidden Gorge background (game menu only) */
+.hdrpip{display:block;flex:none;height:max(64px,9vmin);width:auto;margin:-.6vmin 0}
+.gcard .ic img{display:block;width:clamp(64px,14vmin,150px);height:auto;pointer-events:none}
+body.tricky:has(#stage .games){background:#f6c492 url(../images/prep-tricky-word-games/prep-wide.webp) center/cover no-repeat;--panel:rgba(255,251,245,.94)}
+body:has(#stage .games) header.top{background:#fffaf2ee;border-radius:24px;margin:1.2vmin 2.2vmin 1.2vmin;padding:.8vmin 1.8vmin}
+#stage .games .gcard{border-radius:22px;box-shadow:0 4px 0 #5a3a2044}
+@media(orientation:portrait){body.tricky:has(#stage .games){background-image:url(../images/prep-tricky-word-games/prep-tall.webp)}}
 </style>
 <script type="application/json" id="voiceData">{}</script>
 </head><body class="tricky">
@@ -646,17 +653,17 @@ function extraLetters(word, n) { const out = []; const pool = shuffle(LETTERS_EX
 
 /* ---------- hub ---------- */
 const GAMES = [
-  { id: 'map', ic: '♥️', nm: 'Heart Word Mapper', ds: 'Find the tricky part, then build the word.', fn: gameMapper },
-  { id: 'find', ic: '👂', nm: 'Listen and Find', ds: 'Hear the word. Tap it!', fn: gameFind },
-  { id: 'build', ic: '🧱', nm: 'Tricky Builder', ds: 'Hear the word. Build it with letters.', fn: gameBuild },
-  { id: 'memory', ic: '👀', nm: 'Spell From Memory', ds: 'Look, cover, build, check.', fn: gameMemory },
-  { id: 'sentence', ic: '📝', nm: 'Sentence Fill', ds: 'Read the sentence. Pick the missing word.', fn: gameSentence },
-  { id: 'review', ic: '🔁', nm: 'Big Review', ds: 'A mix of every word up to the ones chosen.', fn: gameReview },
+  { id: 'map', img: 'beau_01_heart_word_mapper', ic: '♥️', nm: 'Heart Word Mapper', ds: 'Find the tricky part, then build the word.', fn: gameMapper },
+  { id: 'find', img: 'beau_02_listen_and_find', ic: '👂', nm: 'Listen and Find', ds: 'Hear the word. Tap it!', fn: gameFind },
+  { id: 'build', img: 'beau_03_tricky_builder', ic: '🧱', nm: 'Tricky Builder', ds: 'Hear the word. Build it with letters.', fn: gameBuild },
+  { id: 'memory', img: 'beau_04_spell_from_memory', ic: '👀', nm: 'Spell From Memory', ds: 'Look, cover, build, check.', fn: gameMemory },
+  { id: 'sentence', img: 'beau_05_sentence_fill', ic: '📝', nm: 'Sentence Fill', ds: 'Read the sentence. Pick the missing word.', fn: gameSentence },
+  { id: 'review', img: 'beau_06_big_review', ic: '🔁', nm: 'Big Review', ds: 'A mix of every word up to the ones chosen.', fn: gameReview },
 ];
 function showHub() {
   stopAudio();
-  setHeader(h('div', { class: 'title' }, (APP.edition === 'prep' ? '\u2665 Prep Tricky Word Games' : '\u2665 Tricky Word Games'), h('small', {}, 'Mrs K\u2019s Learning Zone \u00B7 ' + (APP.edition === 'prep' ? 'Prep' : 'Year 1') + '')), teacherBtn(), fullscreenBtn());
-  const grid = h('div', { class: 'games' }, GAMES.map(g => h('button', { class: 'gcard', onclick: () => g.fn() }, h('div', { class: 'ic' }, g.ic), h('div', { class: 'nm' }, g.nm), h('div', { class: 'ds' }, g.ds))));
+  setHeader(h('img', { class: 'hdrpip', src: '../images/prep-tricky-word-games/beau_prep_welcome.webp', alt: '', draggable: 'false' }), h('div', { class: 'title' }, (APP.edition === 'prep' ? 'Prep Tricky Word Games' : 'Tricky Word Games'), h('small', {}, 'Mrs K\u2019s Learning Zone \u00B7 ' + (APP.edition === 'prep' ? 'Prep' : 'Year 1') + '')), teacherBtn(), fullscreenBtn());
+  const grid = h('div', { class: 'games' }, GAMES.map(g => h('button', { class: 'gcard', onclick: () => g.fn() }, h('div', { class: 'ic' }, g.img ? h('img', { src: '../images/prep-tricky-word-games/' + g.img + '.webp', alt: '', draggable: 'false' }) : g.ic), h('div', { class: 'nm' }, g.nm), h('div', { class: 'ds' }, g.ds))));
   $('#stage').replaceChildren(groupPicker(), grid);
   setFooter();
 }
