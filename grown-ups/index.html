@@ -4,128 +4,180 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>For Grown-Ups · How our games teach reading · Mrs K's Learning Zone</title>
-<meta name="description" content="How Mrs K's Prep and Year 1 reading games follow the Science of Reading and the Science of Learning. A guide for parents and educators.">
+<meta name="description" content="How Mrs K's Prep and Year 1 reading games follow the Science of Reading and the Science of Learning. A guide for parents and educators, plus printable resources.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; }
   :root {
-    --sky: #CDEFF6; --ink: #2B2440; --paper: #FFFEFB;
-    --coral: #FF8A73; --coral-dim: #FFDCD3;
-    --lilac: #B99BF0; --lilac-dim: #EBE1FC;
-    --blue: #4FC3E8; --blue-dim: #DCF3FA;
-    --green: #59C08C; --green-dim: #DFF3E8;
-    --yellow: #FFD166; --yellow-dim: #FFF3D6;
-    --font-display: 'Baloo 2', system-ui, sans-serif;
+    /* One colour family: navy, blue and blue-greys */
+    --navy: #1F2B47;
+    --navy-2: #33466F;
+    --blue: #5878AC;
+    --blue-soft: #C4D3E7;
+    --mist: #E8EEF6;
+    --frost: #F5F7FB;
+    --line: #D9E1EC;
+    --paper: #FFFFFF;
+    --ink: #1F2B47;
+    --muted: rgba(31,43,71,0.70);
+    /* old names kept so the tile icon backgrounds pick up the new palette */
+    --lilac-dim: #E3EAF4; --blue-dim: #E3EAF4; --green-dim: #E9EEF4;
+    --yellow-dim: #EEF1F6; --coral-dim: #DDE5F0;
+    --font-display: 'Fraunces', Georgia, serif;
     --font-body: 'Nunito', system-ui, sans-serif;
-    --muted: rgba(43,36,64,0.72);
+    --shadow: 0 1px 2px rgba(31,43,71,0.05), 0 10px 28px rgba(31,43,71,0.08);
   }
   html { scroll-behavior: smooth; }
-  body { margin: 0; font-family: var(--font-body); color: var(--ink); background: var(--ink); line-height: 1.6; }
+  body { margin: 0; font-family: var(--font-body); color: var(--ink); background: var(--navy); line-height: 1.6; }
   a { color: var(--ink); }
-  h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; }
-  .wave { display: block; width: 100%; }
+  h1, h2, h3 { font-family: var(--font-display); line-height: 1.18; letter-spacing: -0.01em; }
   .wrap { max-width: 1080px; margin: 0 auto; }
 
   /* HERO */
-  .hero { background: var(--sky); position: relative; overflow: hidden; }
-  .sun { position: absolute; top: -70px; right: 90px; width: 180px; height: 180px; border-radius: 50%; background: var(--yellow); }
-  .cloud { position: absolute; background: #fff; border-radius: 999px; opacity: 0.85; }
-  .nav { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 30px 56px 0; }
-  .word { font-family: var(--font-display); font-weight: 800; font-size: 1.6rem; color: var(--ink); text-decoration: none; }
-  .signpost { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 14px; background: var(--paper); font-family: var(--font-display); font-weight: 700; font-size: 0.92rem; color: var(--ink); box-shadow: 0 6px 0 rgba(43,36,64,0.14); text-decoration: none; white-space: nowrap; transition: background 0.2s; }
-  .signpost:hover, .signpost:focus-visible { background: var(--yellow); }
-  .hero-copy { position: relative; text-align: center; padding: 40px 40px 10px; }
-  .eyebrow { display: inline-block; font-family: var(--font-display); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; background: var(--paper); padding: 5px 14px; border-radius: 999px; margin-bottom: 14px; }
-  .hero-copy h1 { font-weight: 800; font-size: clamp(2rem, 5vw, 3.1rem); margin: 0 0 12px; }
-  .hero-copy p { font-size: clamp(1rem, 2vw, 1.15rem); font-weight: 600; color: var(--muted); margin: 0 auto; max-width: 680px; }
-  .video-card { position: relative; max-width: 860px; margin: 32px auto 0; background: var(--paper); border-radius: 26px; padding: 12px; box-shadow: 0 10px 0 rgba(43,36,64,0.14); }
-  .video-card video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; background: #FFF8EC; }
+  .hero { background: var(--mist); position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -160px; right: -120px; width: 420px; height: 420px; border-radius: 50%; background: var(--blue-soft); opacity: 0.55; }
+  .hero::after { content: ''; position: absolute; bottom: -200px; left: -140px; width: 380px; height: 380px; border-radius: 50%; background: var(--paper); opacity: 0.6; }
+  .nav { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 30px 56px 0; }
+  .word { font-family: var(--font-display); font-weight: 700; font-size: 1.45rem; color: var(--navy); text-decoration: none; }
+  .signpost { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); font-weight: 700; font-size: 0.9rem; color: var(--navy); text-decoration: none; white-space: nowrap; transition: background 0.2s, color 0.2s; }
+  .signpost:hover, .signpost:focus-visible { background: var(--navy); color: var(--paper); }
+  .hero-copy { position: relative; z-index: 1; text-align: center; padding: 46px 40px 6px; }
+  .eyebrow { display: inline-block; font-weight: 800; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); margin-bottom: 14px; }
+  .hero-copy h1 { font-weight: 600; font-size: clamp(2rem, 5vw, 3.1rem); margin: 0 0 14px; color: var(--navy); }
+  .hero-copy p { font-size: clamp(1rem, 2vw, 1.12rem); font-weight: 600; color: var(--muted); margin: 0 auto; max-width: 660px; }
+
+  /* ROUND BUTTONS */
+  .path-row { position: relative; z-index: 1; max-width: 1110px; margin: 0 auto; display: flex; justify-content: center; align-items: flex-start; flex-wrap: wrap; gap: 18px; padding: 40px 0 30px; }
+  .path-curve { position: absolute; top: 0; left: 0; width: 1110px; height: 260px; pointer-events: none; z-index: 0; }
+  .stop { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 170px; text-decoration: none; color: var(--navy); }
+  .stop:nth-of-type(odd) { margin-top: 48px; }
+  .stop-circle { width: 120px; height: 120px; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--blue-soft); display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow); margin-bottom: 8px; flex-shrink: 0; transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease; }
+  .stop-circle svg { width: 42px; height: 42px; stroke: var(--navy); fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .stop.shop .stop-circle { background: var(--navy); border-color: var(--navy); }
+  .stop.guide .stop-circle { background: var(--blue); border-color: var(--blue); }
+  .stop.shop .stop-circle svg, .stop.guide .stop-circle svg { stroke: var(--paper); }
+  .stop:hover .stop-circle, .stop:focus-visible .stop-circle { transform: translateY(-5px); box-shadow: 0 2px 4px rgba(31,43,71,0.06), 0 18px 36px rgba(31,43,71,0.16); }
+  .stop:not(.shop):not(.guide):hover .stop-circle { background: var(--frost); }
+  .stop-label { font-family: var(--font-display); font-weight: 600; font-size: 1.08rem; text-align: center; line-height: 1.2; }
+  .stop-sub { font-size: 0.8rem; font-weight: 700; color: var(--muted); text-align: center; }
+  .stop.shop .stop-sub, .stop.guide .stop-sub { color: var(--blue); }
+  @media (prefers-reduced-motion: reduce) { .stop-circle { transition: none; } }
+
+  .video-card { position: relative; z-index: 1; max-width: 860px; margin: 26px auto 0; background: var(--paper); border-radius: 22px; padding: 12px; box-shadow: var(--shadow); }
+  .video-card video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; background: var(--frost); }
   .video-cap { text-align: center; font-size: 0.88rem; font-weight: 700; color: var(--muted); padding: 10px 0 2px; margin: 0; }
-  .btn-row { position: relative; display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; padding: 30px 24px 70px; }
-  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 999px; font-family: var(--font-display); font-weight: 800; font-size: 1.02rem; text-decoration: none; color: var(--ink); box-shadow: 0 6px 0 rgba(43,36,64,0.16); transition: transform 0.15s; }
-  .btn:hover, .btn:focus-visible { transform: translateY(-3px); }
-  .btn.dark { background: var(--ink); color: var(--paper); }
+  .hero-end { height: 70px; }
+
+  .btn-row { position: relative; display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; border-radius: 999px; font-weight: 800; font-size: 1rem; text-decoration: none; color: var(--navy); background: var(--paper); border: 1.5px solid var(--blue-soft); transition: transform 0.15s, box-shadow 0.15s; }
+  .btn:hover, .btn:focus-visible { transform: translateY(-2px); box-shadow: var(--shadow); }
+  .btn.dark { background: var(--navy); border-color: var(--navy); color: var(--paper); }
+  .btn.mid { background: var(--blue); border-color: var(--blue); color: var(--paper); }
   .btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2.2; }
 
   /* ZONES */
-  .zone { position: relative; padding: 8px 56px 0; }
-  .zone-inner { padding: 40px 0 56px; }
-  .zone-head { display: flex; align-items: center; gap: 18px; margin-bottom: 26px; }
-  .zone-icon { width: 66px; height: 66px; border-radius: 50%; background: var(--paper); display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 6px 0 rgba(43,36,64,0.12); font-size: 1.9rem; }
-  .zone-title { font-weight: 800; font-size: 2rem; margin: 0; }
-  .zone-tag { font-size: 1rem; font-weight: 700; color: rgba(43,36,64,0.62); margin: 2px 0 0; }
-  .lead { font-size: 1.08rem; font-weight: 600; max-width: 780px; margin: 0 0 24px; }
-  .panel { background: var(--paper); border-radius: 24px; padding: 28px 30px; box-shadow: 0 7px 0 rgba(43,36,64,0.12); }
+  .zone { position: relative; padding: 8px 56px 0; background: var(--frost); scroll-margin-top: 10px; }
+  .zone.white { background: var(--paper); }
+  .zone.mist { background: var(--mist); }
+  .zone-inner { padding: 64px 0 72px; }
+  .zone-head { display: flex; align-items: center; gap: 18px; margin-bottom: 28px; }
+  .zone-icon { width: 62px; height: 62px; border-radius: 50%; background: var(--navy); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .zone-icon svg { width: 28px; height: 28px; stroke: var(--paper); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .zone-title { font-weight: 600; font-size: 2rem; margin: 0; color: var(--navy); }
+  .zone-tag { font-size: 1rem; font-weight: 700; color: var(--muted); margin: 2px 0 0; }
+  .zone.dark { background: var(--navy); }
+  .zone.dark .zone-title { color: var(--paper); }
+  .zone.dark .zone-tag { color: rgba(255,255,255,0.68); }
+  .zone.dark .zone-icon { background: var(--paper); }
+  .zone.dark .zone-icon svg { stroke: var(--navy); }
+  .zone.dark .tile, .zone.dark .panel { border-color: transparent; }
+  .lead { font-size: 1.08rem; font-weight: 600; max-width: 780px; margin: 0 0 26px; color: var(--muted); }
+  .panel { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 28px 30px; box-shadow: var(--shadow); }
   .panel + .panel { margin-top: 22px; }
-  .panel h3 { font-weight: 800; font-size: 1.3rem; margin: 0 0 8px; }
+  .panel h3 { font-weight: 600; font-size: 1.3rem; margin: 0 0 8px; }
   .panel p { margin: 0 0 12px; font-weight: 600; color: var(--muted); }
   .panel p:last-child { margin-bottom: 0; }
   .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-  .tile { background: var(--paper); border-radius: 22px; padding: 24px; box-shadow: 0 7px 0 rgba(43,36,64,0.12); }
-  .tile .emoji { width: 58px; height: 58px; border-radius: 18px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin-bottom: 12px; }
-  .tile h3 { font-weight: 800; font-size: 1.18rem; margin: 0 0 6px; }
+  .tile { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 24px; box-shadow: var(--shadow); }
+  .tile .emoji { width: 54px; height: 54px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; margin-bottom: 14px; }
+  .tile h3 { font-weight: 600; font-size: 1.18rem; margin: 0 0 6px; }
   .tile p { margin: 0; font-size: 0.95rem; font-weight: 600; color: var(--muted); }
-  .tile .how { margin-top: 12px; padding-top: 12px; border-top: 2px dashed rgba(43,36,64,0.14); color: var(--ink); }
-  .tile .how b { font-family: var(--font-display); }
-  .tile .num { font-family: var(--font-display); font-weight: 800; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: rgba(43,36,64,0.55); }
+  .tile .how { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--ink); }
+  .tile .how b { color: var(--blue); }
+  .tile .num { font-weight: 800; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--blue); }
 
   /* Simple view equation */
-  .equation { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 14px; margin: 6px 0 18px; }
-  .eq-box { background: var(--lilac-dim); border-radius: 18px; padding: 14px 20px; text-align: center; font-family: var(--font-display); font-weight: 800; font-size: 1.1rem; line-height: 1.2; min-width: 160px; }
+  .equation { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 14px; margin: 10px 0 18px; }
+  .eq-box { background: var(--mist); border-radius: 16px; padding: 14px 20px; text-align: center; font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; line-height: 1.2; min-width: 160px; }
   .eq-box small { display: block; font-family: var(--font-body); font-weight: 700; font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
-  .eq-box.us { background: var(--lilac); }
-  .eq-op { font-family: var(--font-display); font-weight: 800; font-size: 2rem; }
+  .eq-box.us { background: var(--navy); color: var(--paper); }
+  .eq-box.us small { color: rgba(255,255,255,0.72); }
+  .eq-op { font-family: var(--font-display); font-weight: 600; font-size: 2rem; color: var(--blue); }
   .avoid { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
-  .avoid li { display: inline-flex; align-items: center; gap: 8px; background: var(--coral-dim); border-radius: 999px; padding: 8px 16px; font-weight: 700; font-size: 0.92rem; }
+  .avoid li { display: inline-flex; align-items: center; gap: 8px; background: var(--mist); border-radius: 999px; padding: 8px 16px; font-weight: 700; font-size: 0.92rem; }
 
   /* Heart word visual */
   .heart-demo { display: flex; justify-content: center; align-items: flex-end; gap: 10px; margin: 56px 0 24px; }
-  .hbox { position: relative; min-width: 76px; height: 86px; padding: 0 14px; border: 3px solid var(--ink); border-radius: 16px; background: var(--paper); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 800; font-size: 2.6rem; }
-  .hbox.tricky { min-width: 120px; background: var(--coral-dim); }
+  .hbox { position: relative; min-width: 76px; height: 86px; padding: 0 14px; border: 2.5px solid var(--navy); border-radius: 14px; background: var(--paper); display: flex; align-items: center; justify-content: center; font-family: var(--font-body); font-weight: 800; font-size: 2.6rem; }
+  .hbox.tricky { min-width: 120px; background: var(--mist); }
   .hbox .heart { position: absolute; top: -42px; left: 50%; transform: translateX(-50%); font-size: 2rem; line-height: 1; }
   .demo-note { text-align: center; font-weight: 700; color: var(--muted); margin: 0 0 6px; }
 
   /* Games tables */
-  details.games { background: var(--paper); border-radius: 22px; box-shadow: 0 7px 0 rgba(43,36,64,0.12); overflow: hidden; }
-  details.games + details.games { margin-top: 18px; }
-  details.games summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 14px; padding: 20px 26px; font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; }
+  details.games { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); overflow: hidden; }
+  details.games + details.games { margin-top: 16px; }
+  details.games summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 14px; padding: 20px 26px; font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; }
   details.games summary::-webkit-details-marker { display: none; }
   details.games summary .tag { font-family: var(--font-body); font-size: 0.85rem; font-weight: 700; color: var(--muted); }
-  details.games summary .chev { margin-left: auto; transition: transform 0.2s; font-size: 1.1rem; }
+  details.games summary .chev { margin-left: auto; transition: transform 0.2s; font-size: 1.1rem; color: var(--blue); }
   details.games[open] summary .chev { transform: rotate(180deg); }
   .table-wrap { overflow-x: auto; padding: 0 26px 24px; }
   table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
-  th { text-align: left; font-family: var(--font-display); font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; color: rgba(43,36,64,0.6); padding: 8px 12px; border-bottom: 2px solid rgba(43,36,64,0.12); }
-  td { padding: 12px; vertical-align: top; border-bottom: 1px solid rgba(43,36,64,0.08); font-weight: 600; }
-  td:first-child { font-family: var(--font-display); font-weight: 700; white-space: nowrap; }
+  th { text-align: left; font-weight: 800; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--blue); padding: 8px 12px; border-bottom: 1.5px solid var(--line); }
+  td { padding: 12px; vertical-align: top; border-bottom: 1px solid var(--line); font-weight: 600; }
+  td:first-child { font-weight: 800; white-space: nowrap; color: var(--navy); }
   tr:last-child td { border-bottom: none; }
 
   /* Tips */
   .tips { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
   .tips li { display: flex; gap: 12px; font-weight: 600; }
-  .tips li::before { content: ''; flex-shrink: 0; width: 22px; height: 22px; margin-top: 2px; border-radius: 50%; background: var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232B2440' stroke-width='3'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center / 14px no-repeat; }
+  .tips li::before { content: ''; flex-shrink: 0; width: 22px; height: 22px; margin-top: 2px; border-radius: 50%; background: var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='3'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center / 13px no-repeat; }
 
   .refs { font-size: 0.9rem; }
-  .refs summary { cursor: pointer; font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; }
+  .refs summary { cursor: pointer; font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; }
   .refs ul { margin: 14px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-weight: 600; color: var(--muted); }
 
-  .footer { background: var(--ink); color: var(--paper); padding: 44px 56px 40px; text-align: center; }
-  .footer a { color: var(--paper); font-family: var(--font-display); font-weight: 700; }
-  .footer p { margin: 12px 0 0; font-size: 0.85rem; color: rgba(255,254,251,0.55); }
+  .footer { background: var(--navy); color: var(--paper); padding: 48px 56px 42px; text-align: center; }
+  .footer a { color: var(--paper); font-weight: 700; }
+  .footer p { margin: 12px 0 0; font-size: 0.85rem; color: rgba(255,255,255,0.55); }
 
+  @media (max-width: 1180px) {
+    .path-curve { display: none; }
+    .stop:nth-of-type(odd) { margin-top: 0; }
+    .path-row { max-width: 720px; }
+  }
   @media (max-width: 720px) {
     .nav { padding: 22px 20px 0; }
     .word { font-size: 1.1rem; }
-    .signpost { padding: 9px 14px; font-size: 0.75rem; }
+    .signpost { padding: 8px 14px; font-size: 0.75rem; }
     .hero-copy { padding: 30px 20px 4px; }
-    .video-card { margin: 24px 16px 0; padding: 8px; border-radius: 20px; }
-    .btn-row { padding: 24px 16px 50px; }
+    .path-row { flex-direction: column; align-items: center; gap: 12px; padding: 26px 20px 10px; }
+    .stop { flex-direction: row; display: grid; grid-template-columns: 60px 1fr; grid-template-rows: auto auto; column-gap: 16px; row-gap: 0; align-items: center; width: 100%; max-width: 340px; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 10px 16px 10px 10px; }
+    .stop-circle { grid-row: 1 / span 2; width: 60px; height: 60px; margin: 0; box-shadow: none; }
+    .stop-circle svg { width: 26px; height: 26px; }
+    .stop-label, .stop-sub { text-align: left; }
+    .stop-label { align-self: end; }
+    .stop-sub { align-self: start; }
+    .stop:hover .stop-circle, .stop:focus-visible .stop-circle { transform: none; box-shadow: none; }
+    .video-card { margin: 24px 16px 0; padding: 8px; border-radius: 18px; }
+    .hero-end { height: 44px; }
     .zone { padding: 6px 20px 0; }
-    .zone-inner { padding: 28px 0 40px; }
-    .zone-icon { width: 52px; height: 52px; font-size: 1.5rem; }
+    .zone-inner { padding: 40px 0 48px; }
+    .zone-icon { width: 50px; height: 50px; }
+    .zone-icon svg { width: 22px; height: 22px; }
     .zone-title { font-size: 1.5rem; }
     .panel { padding: 22px 20px; }
     .hbox { min-width: 58px; height: 70px; font-size: 2rem; }
@@ -143,11 +195,6 @@
 <body>
 
 <header class="hero">
-  <div class="sun"></div>
-  <div class="cloud" style="top:120px; left:8%; width:120px; height:36px;"></div>
-  <div class="cloud" style="top:150px; left:13%; width:70px; height:24px;"></div>
-  <div class="cloud" style="top:80px; right:22%; width:90px; height:28px;"></div>
-
   <nav class="nav">
     <a class="word" href="../index.html">Mrs K's Learning Zone</a>
     <a class="signpost" href="../index.html#word-games">&larr; Back to the games</a>
@@ -159,6 +206,42 @@
     <p>Short, focused practice of exactly what children learn in class &mdash; built on the Science of Reading and the Science of Learning.</p>
   </div>
 
+  <div class="path-row">
+    <svg class="path-curve" viewBox="0 0 1110 260" aria-hidden="true">
+      <path d="M85,148 C147,148 211,100 273,100 C335,100 399,148 461,148 C523,148 587,100 649,100 C711,100 775,148 837,148 C899,148 963,100 1025,100" fill="none" stroke="rgba(31,43,71,0.28)" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 14"/>
+    </svg>
+    <a class="stop shop" href="../shop/">
+      <span class="stop-circle"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8V6.5a3 3 0 016 0V8"/></svg></span>
+      <span class="stop-label">Shop</span>
+      <span class="stop-sub">Printable resources</span>
+    </a>
+    <a class="stop guide" href="how-our-games-teach-reading.pdf" download>
+      <span class="stop-circle"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span>
+      <span class="stop-label">Free Guide</span>
+      <span class="stop-sub">Download the PDF</span>
+    </a>
+    <a class="stop" href="#science-of-reading">
+      <span class="stop-circle"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1 9 1 3-2 6-2.2 9-1V19c-3-1.2-6-1-9 1-3-2-6-2.2-9-1V5.5z"/><path d="M12 6.5V20"/></svg></span>
+      <span class="stop-label">Science of Reading</span>
+      <span class="stop-sub">Phonics &amp; heart words</span>
+    </a>
+    <a class="stop" href="#science-of-learning">
+      <span class="stop-circle"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-3.8 10.6c.6.6.8 1.4.8 2.4h6c0-1 .2-1.8.8-2.4A6 6 0 0012 3z"/></svg></span>
+      <span class="stop-label">Science of Learning</span>
+      <span class="stop-sub">Making learning stick</span>
+    </a>
+    <a class="stop" href="#games">
+      <span class="stop-circle"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg></span>
+      <span class="stop-label">Game by Game</span>
+      <span class="stop-sub">What each game builds</span>
+    </a>
+    <a class="stop" href="#tips">
+      <span class="stop-circle"><svg viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10"/><path d="M3.5 6l1.3 1.3L7.5 4.6M3.5 12l1.3 1.3 2.7-2.7M3.5 18l1.3 1.3 2.7-2.7"/></svg></span>
+      <span class="stop-label">Tips</span>
+      <span class="stop-sub">For home &amp; school</span>
+    </a>
+  </div>
+
   <div class="video-card">
     <video controls preload="metadata" playsinline poster="video-poster.jpg">
       <source src="how-our-games-teach-reading.mp4" type="video/mp4">
@@ -166,20 +249,14 @@
     </video>
     <p class="video-cap">Watch: the games explained in under 2 minutes</p>
   </div>
-
-  <div class="btn-row">
-    <a class="btn dark" href="how-our-games-teach-reading.pdf" download><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the full guide (PDF)</a>
-    <a class="btn" href="../index.html#prep" style="background:var(--yellow);">🐣 Prep games</a>
-    <a class="btn" href="../index.html#year1" style="background:var(--blue);">⭐ Year 1 games</a>
-  </div>
-  <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0,30 C 240,80 480,-10 720,20 C 960,50 1200,0 1440,30 L1440,70 L0,70 Z" fill="var(--coral)"/></svg>
+  <div class="hero-end"></div>
 </header>
 
 <!-- AT A GLANCE -->
-<section class="zone" style="background:var(--coral);">
+<section class="zone dark" id="why">
   <div class="wrap zone-inner">
     <div class="zone-head">
-      <div class="zone-icon">✨</div>
+      <div class="zone-icon"><svg viewBox="0 0 24 24"><path d="M12 3l1.6 5.4L19 10l-5.4 1.6L12 17l-1.6-5.4L5 10l5.4-1.6L12 3z"/></svg></div>
       <div>
         <h2 class="zone-title">Why these games work</h2>
         <p class="zone-tag">The short version</p>
@@ -212,14 +289,13 @@
       <p>A teacher first teaches each sound or tricky word explicitly. The games then give the extra practice that turns new learning into automatic, lasting knowledge.</p>
     </div>
   </div>
-  <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0,20 C 260,60 520,0 780,25 C 1040,50 1260,5 1440,25 L1440,70 L0,70 Z" fill="var(--lilac)"/></svg>
 </section>
 
 <!-- SCIENCE OF READING -->
-<section class="zone" id="science-of-reading" style="background:var(--lilac);">
+<section class="zone" id="science-of-reading">
   <div class="wrap zone-inner">
     <div class="zone-head">
-      <div class="zone-icon">📚</div>
+      <div class="zone-icon"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1 9 1 3-2 6-2.2 9-1V19c-3-1.2-6-1-9 1-3-2-6-2.2-9-1V5.5z"/><path d="M12 6.5V20"/></svg></div>
       <div>
         <h2 class="zone-title">The Science of Reading</h2>
         <p class="zone-tag">How children learn to read</p>
@@ -268,14 +344,13 @@
       </ul>
     </div>
   </div>
-  <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0,25 C 240,-5 500,60 760,30 C 1020,0 1240,55 1440,20 L1440,70 L0,70 Z" fill="var(--blue)"/></svg>
 </section>
 
 <!-- PHONICS -->
-<section class="zone" id="phonics" style="background:var(--blue);">
+<section class="zone white" id="phonics">
   <div class="wrap zone-inner">
     <div class="zone-head">
-      <div class="zone-icon">🔤</div>
+      <div class="zone-icon"><svg viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg></div>
       <div>
         <h2 class="zone-title">Explicit, systematic phonics</h2>
         <p class="zone-tag">I do, we do, you do &mdash; the games are the "you do"</p>
@@ -315,14 +390,13 @@
       </div>
     </div>
   </div>
-  <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0,30 C 300,0 560,60 820,30 C 1080,0 1280,50 1440,25 L1440,70 L0,70 Z" fill="var(--yellow)"/></svg>
 </section>
 
 <!-- HEART WORDS -->
-<section class="zone" id="heart-words" style="background:var(--yellow);">
+<section class="zone mist" id="heart-words">
   <div class="wrap zone-inner">
     <div class="zone-head">
-      <div class="zone-icon">❤️</div>
+      <div class="zone-icon"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0112 7a4.3 4.3 0 017.5 2.8C19.5 15.4 12 20 12 20z"/></svg></div>
       <div>
         <h2 class="zone-title">Tricky words &amp; heart words</h2>
         <p class="zone-tag">Learn just the tricky part by heart</p>
@@ -340,14 +414,13 @@
       <p>The tricky word games always say the word, then use it in a short sentence, so children hear it in real language.</p>
     </div>
   </div>
-  <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0,25 C 260,60 540,0 800,25 C 1060,50 1260,5 1440,25 L1440,70 L0,70 Z" fill="var(--green)"/></svg>
 </section>
 
 <!-- SCIENCE OF LEARNING -->
-<section class="zone" id="science-of-learning" style="background:var(--green);">
+<section class="zone" id="science-of-learning">
   <div class="wrap zone-inner">
     <div class="zone-head">
-      <div class="zone-icon">🧠</div>
+      <div class="zone-icon"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-3.8 10.6c.6.6.8 1.4.8 2.4h6c0-1 .2-1.8.8-2.4A6 6 0 0012 3z"/></svg></div>
       <div>
         <h2 class="zone-title">The Science of Learning</h2>
         <p class="zone-tag">How new learning moves into long-term memory</p>
@@ -404,14 +477,13 @@
       </div>
     </div>
   </div>
-  <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0,20 C 260,60 520,0 780,25 C 1040,50 1260,5 1440,25 L1440,70 L0,70 Z" fill="var(--sky)"/></svg>
 </section>
 
 <!-- GAME BY GAME -->
-<section class="zone" id="games" style="background:var(--sky);">
+<section class="zone white" id="games">
   <div class="wrap zone-inner">
     <div class="zone-head">
-      <div class="zone-icon">🎮</div>
+      <div class="zone-icon"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg></div>
       <div>
         <h2 class="zone-title">Game by game</h2>
         <p class="zone-tag">Each game practises one clear skill &mdash; tap a group to open it</p>
@@ -460,14 +532,13 @@
       </table></div>
     </details>
   </div>
-  <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0,25 C 240,-5 500,60 760,30 C 1020,0 1240,55 1440,20 L1440,70 L0,70 Z" fill="var(--yellow-dim)"/></svg>
 </section>
 
 <!-- USING THE GAMES WELL -->
-<section class="zone" id="tips" style="background:var(--yellow-dim);">
+<section class="zone mist" id="tips">
   <div class="wrap zone-inner">
     <div class="zone-head">
-      <div class="zone-icon">🤝</div>
+      <div class="zone-icon"><svg viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10"/><path d="M3.5 6l1.3 1.3L7.5 4.6M3.5 12l1.3 1.3 2.7-2.7M3.5 18l1.3 1.3 2.7-2.7"/></svg></div>
       <div>
         <h2 class="zone-title">Using the games well</h2>
         <p class="zone-tag">Tips for home and school</p>
@@ -518,11 +589,10 @@
 
     <div class="btn-row" style="padding:30px 0 10px;">
       <a class="btn dark" href="how-our-games-teach-reading.pdf" download><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the full guide (PDF)</a>
-      <a class="btn" href="../index.html#word-games" style="background:var(--coral);">Go to the Word Games &rarr;</a>
-      <a class="btn" href="../shop/" style="background:var(--paper);">Printable resources &rarr;</a>
+      <a class="btn" href="../index.html#word-games">Go to the Word Games &rarr;</a>
+      <a class="btn mid" href="../shop/">Shop printable resources &rarr;</a>
     </div>
   </div>
-  <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0,25 C 260,60 540,0 800,25 C 1060,50 1260,5 1440,25 L1440,70 L0,70 Z" fill="var(--ink)"/></svg>
 </section>
 
 <footer class="footer">
