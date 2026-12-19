@@ -147,6 +147,8 @@
 
   .porch-btn { display: inline-flex; margin-top: 20px; padding: 14px 24px; border-radius: 999px; background: var(--ink); color: var(--paper); font-family: var(--font-display); font-weight: 800; font-size: 1rem; text-decoration: none; box-shadow: 0 6px 0 rgba(43,36,64,0.16); transition: transform 0.15s; }
   .porch-btn:hover, .porch-btn:focus-visible { transform: translateY(-3px); }
+  .porch-btns { display: flex; flex-wrap: wrap; gap: 0 14px; }
+  .porch-btn.quiet { background: transparent; color: var(--ink); border: 2px solid rgba(43,36,64,0.25); box-shadow: none; }
 
   /* FOOTER */
   .footer { background: var(--ink); color: var(--paper); padding: 44px 56px 40px; position: relative; }
@@ -537,7 +539,10 @@
         <span class="chip"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Science of Reading</span>
         <span class="chip"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Self-paced</span>
       </div>
-      <a class="porch-btn" href="grown-ups/">How our games teach reading &rarr;</a>
+      <div class="porch-btns">
+        <a class="porch-btn" href="grown-ups/">How our games teach reading &rarr;</a>
+        <a class="porch-btn quiet" href="shop/">Printable resources &rarr;</a>
+      </div>
     </div>
   </div>
   <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" style="margin-top:44px;"><path d="M0,25 C 260,60 540,0 800,25 C 1060,50 1260,5 1440,25 L1440,70 L0,70 Z" fill="var(--ink)"/></svg>
@@ -553,6 +558,7 @@
       <li><a href="#maths">Maths</a></li>
       <li><a href="#videos">Videos</a></li>
       <li><a href="grown-ups/">Grown-Ups</a></li>
+      <li><a href="shop/">Shop</a></li>
     </ul>
     <p class="footer-line">Made with care by Mrs K &middot; Have a wonderful day!</p>
   </div>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Printable Resources Shop · Mrs K's Learning Zone</title>
+<meta name="description" content="Printable PDF resources from Mrs K's Learning Zone for parents and teachers, made to go with the Prep to Year 2 reading, spelling and maths games.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mrs K's Learning Zone">
+<meta property="og:url" content="https://mrskslearningzone.com/shop/">
+<meta property="og:title" content="Printable Resources Shop · Mrs K's Learning Zone">
+<meta property="og:description" content="Printable PDF resources for parents and teachers, made to go with the Prep to Year 2 games.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  :root {
+    --ink: #2B2440; --paper: #FFFEFB; --cream: #F7F4EE; --line: rgba(43,36,64,0.12);
+    --muted: rgba(43,36,64,0.7); --soft: #ECE8F4;
+    --font-display: 'Baloo 2', system-ui, sans-serif;
+    --font-body: 'Nunito', system-ui, sans-serif;
+  }
+  body { margin: 0; font-family: var(--font-body); color: var(--ink); background: var(--cream); line-height: 1.6; }
+  a { color: var(--ink); }
+  h1, h2, h3 { font-family: var(--font-display); line-height: 1.2; margin: 0; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 32px; }
+
+  /* Top bar */
+  .topbar { background: var(--paper); border-bottom: 1px solid var(--line); }
+  .topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 18px; padding-bottom: 18px; }
+  .word { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; text-decoration: none; }
+  .back { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--paper); font-family: var(--font-display); font-weight: 700; font-size: 0.92rem; text-decoration: none; white-space: nowrap; }
+  .back:hover, .back:focus-visible { background: var(--soft); }
+
+  /* Intro */
+  .intro { padding: 56px 0 36px; }
+  .eyebrow { font-family: var(--font-display); font-weight: 700; font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+  .intro h1 { font-weight: 800; font-size: clamp(1.9rem, 4vw, 2.6rem); margin-bottom: 12px; }
+  .intro p { font-size: 1.05rem; font-weight: 600; color: var(--muted); max-width: 680px; margin: 0; }
+
+  /* Products */
+  .products { display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); padding-bottom: 48px; }
+  .product { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
+  .product img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--soft); }
+  .product-body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .product-meta { font-size: 0.8rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .product h3 { font-weight: 700; font-size: 1.2rem; }
+  .product p { margin: 0; font-size: 0.94rem; font-weight: 600; color: var(--muted); flex: 1; }
+  .product-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; }
+  .price { font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; }
+  .buy, a.payhip-buy-button { display: inline-flex; align-items: center; padding: 10px 20px; border-radius: 10px; background: var(--ink); color: var(--paper) !important; font-family: var(--font-display); font-weight: 700; font-size: 0.95rem; text-decoration: none; border: none; box-shadow: none; }
+  .buy:hover, a.payhip-buy-button:hover { opacity: 0.88; }
+
+  .empty { background: var(--paper); border: 1.5px dashed var(--line); border-radius: 18px; padding: 40px 28px; text-align: center; margin-bottom: 48px; }
+  .empty h2 { font-weight: 800; font-size: 1.4rem; margin-bottom: 6px; }
+  .empty p { margin: 0; font-weight: 600; color: var(--muted); }
+
+  /* How it works */
+  .how { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 40px 0; }
+  .how h2 { font-weight: 800; font-size: 1.4rem; margin-bottom: 20px; }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); counter-reset: step; }
+  .steps li { counter-increment: step; display: flex; gap: 14px; font-weight: 600; color: var(--muted); }
+  .steps li::before { content: counter(step); flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: var(--soft); color: var(--ink); font-family: var(--font-display); font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .steps b { display: block; color: var(--ink); font-family: var(--font-display); font-size: 1.02rem; }
+
+  .footer { background: var(--ink); color: var(--paper); padding: 36px 0; text-align: center; }
+  .footer a { color: var(--paper); font-family: var(--font-display); font-weight: 700; margin: 0 12px; }
+  .footer p { margin: 12px 0 0; font-size: 0.85rem; color: rgba(255,254,251,0.55); }
+
+  @media (max-width: 720px) {
+    .wrap { padding: 0 20px; }
+    .word { font-size: 1.05rem; }
+    .back { padding: 8px 12px; font-size: 0.8rem; }
+    .intro { padding: 36px 0 26px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="word" href="../index.html">Mrs K's Learning Zone</a>
+    <a class="back" href="../index.html">&larr; Back to the games</a>
+  </div>
+</header>
+
+<main>
+  <section class="wrap intro">
+    <p class="eyebrow">For parents &amp; teachers</p>
+    <h1>Printable resources</h1>
+    <p>PDF activities made to go with the games, so children can keep practising away from the screen. Print at home or in class.</p>
+  </section>
+
+  <section class="wrap">
+    <!--
+      ADDING A PRODUCT
+      1. Copy the <article class="product"> block below and remove the comment marks around it.
+      2. Swap in the title, description, price and a cover image (put images in shop/images/).
+      3. Replace PRODUCT_CODE (twice) with the code from your Payhip product link.
+         e.g. https://payhip.com/b/AbC12  ->  the code is AbC12
+      4. Delete the "Coming soon" box once the first product is in.
+
+    <article class="product">
+      <img src="images/example-cover.webp" alt="Cover of the example PDF">
+      <div class="product-body">
+        <span class="product-meta">Prep &middot; PDF &middot; 12 pages</span>
+        <h3>Product title</h3>
+        <p>One or two sentences on what's inside and which game it goes with.</p>
+        <div class="product-foot">
+          <span class="price">A$5.00</span>
+          <a href="https://payhip.com/b/PRODUCT_CODE" class="payhip-buy-button" data-theme="none" data-product="PRODUCT_CODE">Buy now</a>
+        </div>
+      </div>
+    </article>
+    -->
+
+    <div class="products">
+      <article class="product">
+        <img src="https://payhip.com/cdn-cgi/image/format=auto,width=800/https://pe56d.s3.amazonaws.com/o_1ka67epnk13aqpih12as1q0c1roo1k.png" alt="Set 1 Tricky Word Cards with Hearts cover" loading="lazy">
+        <div class="product-body">
+          <span class="product-meta">Prep / Foundation &middot; PDF &middot; 16 pages</span>
+          <h3>Set 1 Tricky Word Cards with Hearts</h3>
+          <p>55 printable tricky word cards with sound boxes and a heart over the tricky part, just like the Prep Tricky Word Games. Includes a how-to page with 7 activities for class or home.</p>
+          <div class="product-foot">
+            <span class="price">A$8.00</span>
+            <a href="https://payhip.com/b/9iAgF" class="payhip-buy-button" data-theme="none" data-product="9iAgF">Buy now</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="how">
+    <div class="wrap">
+      <h2>How buying works</h2>
+      <ol class="steps">
+        <li><span><b>Choose a resource</b>Click "Buy now" on any PDF.</span></li>
+        <li><span><b>Pay securely</b>Checkout is handled by Payhip, by card or PayPal. Prices are in Australian dollars.</span></li>
+        <li><span><b>Download straight away</b>You'll get the download link on screen and by email.</span></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <a href="../index.html">Back to the games</a>
+  <a href="../grown-ups/">For Grown-Ups</a>
+  <p>Made with care by Mrs K &middot; Have a wonderful day!</p>
+</footer>
+
+<script src="https://payhip.com/payhip.js"></script>
+</body>
+</html>
